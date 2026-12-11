@@ -86,7 +86,7 @@ Use a read-only Roboflow MCP action first. Verify whether the host opens its man
 
 Before any Roboflow action that spends credits, moves data, or changes provider state, Sentinel writes an action brief: scope, an upper cost estimate with its source and date, data movement, and rollback.
 
-- **Claude Code:** a Sentinel hook denies the call until the brief is recorded, then hands it to the host permission prompt, where you approve or reject it. Single-image inference is approved once, as a call budget; later calls inside the budget follow your own host permission rules. [Trust and Safety](trust.md#paid-actions) describes the gate and what it does not cover.
+- **Claude Code:** a Sentinel hook denies the call until the brief is recorded, then hands it to the host permission prompt, where you approve or reject it. Single-image inference and project uploads are approved once per batch, as a call budget, and some unbilled changes such as dataset export once per session; later calls inside the budget follow your own host permission rules. [Trust and Safety](trust.md#paid-actions) describes the gate and what it does not cover.
 - **Codex:** there is no gate. Sentinel shows you the brief and stops; you run the action yourself.
 
 ## Expected first response

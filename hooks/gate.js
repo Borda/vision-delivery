@@ -22,6 +22,12 @@ const CALL_ACTION = "roboflow_mcp_call";
 // Written by this gate before a budget call goes ahead, so calls still in flight and calls
 // whose outcome was never recorded count against the budget.
 const RESERVE_ACTION = "roboflow_mcp_call_reserved";
+// Written by this gate when it asks about an ask-once operation. With the outcome row of the
+// same tool use, it proves the person approved that operation in this session.
+const ASKED_ACTION = "roboflow_mcp_call_asked";
+const APPROVAL_MAX_AGE_MILLISECONDS = 24 * 60 * 60 * 1000;
+// The session value the ledger hooks record when the host sends none. It never holds an approval.
+const NO_SESSION = "hook-auto";
 const BRIEF_MAX_AGE_MILLISECONDS = 24 * 60 * 60 * 1000;
 // A cost estimate dated further back than this is not a current price.
 const COST_MAX_AGE_MILLISECONDS = 90 * 24 * 60 * 60 * 1000;
@@ -136,7 +142,11 @@ function briefState(records, observedOperation, operationClass, now) {
         rejected = null;
         exhausted = null;
       }
-    } else if (candidate && (record.action === CALL_ACTION || record.action === RESERVE_ACTION)) {
+    } else if (
+      candidate &&
+      (record.action === RESERVE_ACTION || (record.action === CALL_ACTION && record.source === "hook"))
+    ) {
+      // A call row counts only when the ledger hook wrote it: a row a skill writes proves nothing.
       countUse(candidate, record);
       if (candidate.used >= candidate.limit) {
         exhausted = candidate;
@@ -147,11 +157,44 @@ function briefState(records, observedOperation, operationClass, now) {
   return { candidate, rejected, exhausted };
 }
 
-// Brief text is written by the agent that wants the call. Strip control characters and
-// double quotes so a field can be shown inside quotes and cannot pass for another field.
+function sessionOf(payload) {
+  return typeof payload.session_id === "string" && payload.session_id ? payload.session_id.slice(0, 64) : NO_SESSION;
+}
+
+// True when this session already ran a call the gate asked about, for this exact operation.
+// A failed or cancelled call proves nothing, and neither does a call the gate never asked about.
+function approvedThisSession(records, observedOperation, session, toolName, now) {
+  if (session === NO_SESSION) return false;
+  const mine = records.filter((record) => record.operation === observedOperation && record.session === session);
+  const asked = new Set();
+  for (const record of mine) {
+    const age = now - Date.parse(record.ts);
+    // The full tool name keeps an approval on one Roboflow server from covering another.
+    if (
+      record.action === ASKED_ACTION &&
+      record.tool_name === toolName &&
+      age <= APPROVAL_MAX_AGE_MILLISECONDS &&
+      age >= -CLOCK_SKEW_MILLISECONDS
+    ) {
+      asked.add(record.event_id);
+    }
+  }
+  // Only the ledger hook's own row counts: a row a skill writes cannot turn a prompt into a yes.
+  return mine.some(
+    (record) =>
+      record.action === CALL_ACTION &&
+      record.source === "hook" &&
+      !NOT_EXECUTED.has(record.status) &&
+      asked.has(`asked:${record.event_id}`),
+  );
+}
+
+// Brief text is written by the agent that wants the call. Strip control characters (line
+// breaks included) and double quotes so a field can be shown inside quotes on its own line
+// and cannot pass for another field.
 function clean(value) {
   return String(value)
-    .replace(/[\u0000-\u001f\u007f]+/g, " ")
+    .replace(/[\u0000-\u001f\u007f-\u009f]+/g, " ")
     .replace(/["“”]/g, "'")
     .replace(/\s+/g, " ")
     .trim()
@@ -182,30 +225,41 @@ function denialReason(observedOperation, verdict, state) {
   return `Sentinel gate: ${cause} Record a sourced action brief first: ${briefCommand(observedOperation, verdict.operationClass)}; then retry.`;
 }
 
+// One fact per line, cost and its source first: a person reads this once, at a prompt. Each
+// line ends in a period, so the text stays readable if a host joins the lines.
 function promptReason(observedOperation, verdict, candidate) {
   const brief = candidate.record.brief;
-  const parts = [
-    `Sentinel action brief "${clean(candidate.record.event_id || "")}" for ${observedOperation} (${verdict.category}).`,
-    `Scope: "${clean(brief.scope)}".`,
-    `Cost: up to ${brief.cost_amount} "${clean(brief.cost_unit)}" (source: "${clean(brief.cost_source)}", as of ${brief.cost_as_of}).`,
-    `Data movement: "${clean(brief.data_movement)}".`,
-    `Rollback: "${clean(brief.rollback)}".`,
-  ];
-  if (verdict.operationClass === "budget") {
-    parts.push(
-      `Call budget: ${candidate.limit} calls under this brief, ${candidate.used} used so far ` +
-        "(every attempt that reaches this gate uses one). After one call has run, later calls " +
-        "within the budget follow your normal permission rules; in auto mode each one is asked.",
-    );
-  }
+  const lines = [`Sentinel: approve ${observedOperation} (${verdict.category})?`];
   if (candidate.interrupted > 0) {
-    parts.push(
+    lines.push(
       `Warning: ${candidate.interrupted} earlier call(s) under this brief ended failed or cancelled; ` +
         "the provider may already have started that work, so its cost may already be spent.",
     );
   }
-  if (!verdict.listed) parts.push(`Note: this tool is not in the gate policy from ${policyRelease()}.`);
-  return parts.join(" ");
+  if (!verdict.listed) lines.push(`Note: this tool is not in the gate policy from ${policyRelease()}.`);
+  lines.push(
+    "",
+    `Cost: up to ${brief.cost_amount} "${clean(brief.cost_unit)}".`,
+    `Price source: "${clean(brief.cost_source)}", as of ${brief.cost_as_of}.`,
+    `Scope: "${clean(brief.scope)}".`,
+    `Data movement: "${clean(brief.data_movement)}".`,
+    `Rollback: "${clean(brief.rollback)}".`,
+  );
+  if (verdict.operationClass === "session") {
+    lines.push(
+      `Approving covers every later ${observedOperation} call in this session for 24 hours, ` +
+        "whatever project or arguments it names.",
+    );
+  }
+  if (verdict.operationClass === "budget") {
+    lines.push(
+      `Call budget: ${candidate.limit} calls under this brief, ${candidate.used} used so far ` +
+        "(every attempt that reaches this gate uses one). After one call has run, later calls " +
+        "within the budget follow your normal permission rules.",
+    );
+  }
+  lines.push("", `Brief: "${clean(candidate.record.event_id || "")}".`);
+  return lines.join("\n");
 }
 
 function noPromptDenial(observedOperation, mode) {
@@ -215,20 +269,49 @@ function noPromptDenial(observedOperation, mode) {
   );
 }
 
-function reservation(payload, observedOperation, verdict, candidate) {
-  const toolUse = typeof payload.tool_use_id === "string" && payload.tool_use_id ? payload.tool_use_id : "";
+// The fields every ledger row this gate writes shares.
+function gateRow(payload, observedOperation, verdict, action) {
   return {
     ts: new Date().toISOString(),
-    session:
-      typeof payload.session_id === "string" && payload.session_id ? payload.session_id.slice(0, 64) : "hook-auto",
+    session: sessionOf(payload),
     skill: "hook",
-    action: RESERVE_ACTION,
+    action,
     operation: observedOperation,
     category: verdict.category,
     entity_id: "",
-    version: "0.5.0",
+    version: "0.5.1",
     status: "attempted",
     source: "hook",
+  };
+}
+
+// Record that the person is being asked. Without a tool use id there is nothing to match the
+// outcome to, so nothing is written and the next call asks again.
+function recordAsked(payload, observedOperation, verdict) {
+  const toolUse = typeof payload.tool_use_id === "string" ? payload.tool_use_id.slice(0, 200) : "";
+  if (!toolUse) return;
+  const file = ledgerFile();
+  prepareLedgerPath(file);
+  const lockPath = acquireLedgerLock(file);
+  try {
+    const eventId = `asked:${toolUse}`;
+    // The host can run this hook twice for one call.
+    if (readRecords(file).some((record) => record.event_id === eventId)) return;
+    appendLedgerLine(file, {
+      ...gateRow(payload, observedOperation, verdict, ASKED_ACTION),
+      tool_name: payload.tool_name,
+      event_id: eventId,
+      notes: "ask-once approval requested by the PreToolUse gate",
+    });
+  } finally {
+    releaseLedgerLock(lockPath);
+  }
+}
+
+function reservation(payload, observedOperation, verdict, candidate) {
+  const toolUse = typeof payload.tool_use_id === "string" && payload.tool_use_id ? payload.tool_use_id : "";
+  return {
+    ...gateRow(payload, observedOperation, verdict, RESERVE_ACTION),
     event_id: `reserve:${(toolUse || crypto.randomUUID()).slice(0, 190)}`,
     brief_event_id: typeof candidate.record.event_id === "string" ? candidate.record.event_id.slice(0, 200) : "",
     notes: "call-budget unit reserved by the PreToolUse gate",
@@ -261,7 +344,17 @@ function evaluate(payload) {
   if (verdict.operationClass === "open") return process.exit(0);
 
   const budgeted = verdict.operationClass === "budget";
-  let state = briefState(readRecords(ledgerFile()), observedOperation, verdict.operationClass, Date.now());
+  const askOnce = verdict.operationClass === "session";
+  const records = readRecords(ledgerFile());
+  // Already approved in this session: no decision, so the host's own permission rules apply.
+  if (
+    askOnce &&
+    !NO_PROMPT_MODES.has(payload.permission_mode) &&
+    approvedThisSession(records, observedOperation, sessionOf(payload), payload.tool_name, Date.now())
+  ) {
+    return process.exit(0);
+  }
+  let state = briefState(records, observedOperation, verdict.operationClass, Date.now());
   if (!state.candidate) return decide("deny", denialReason(observedOperation, verdict, state));
   if (NO_PROMPT_MODES.has(payload.permission_mode)) {
     return decide("deny", noPromptDenial(observedOperation, payload.permission_mode));
@@ -269,11 +362,12 @@ function evaluate(payload) {
   if (budgeted) {
     state = reserveBudgetUnit(payload, observedOperation, verdict);
     if (!state.candidate) return decide("deny", denialReason(observedOperation, verdict, state));
-    // A recorded call under this brief proves the person accepted the budget prompt. Later
-    // calls inside the budget then get no decision from the gate, so the host's own
-    // permission rules apply. Auto mode has no such rules a person set, so it is always asked.
-    if (state.candidate.executed > 0 && payload.permission_mode !== "auto") return process.exit(0);
+    // A call the ledger hook recorded under this brief proves the person accepted the budget
+    // prompt. Later calls inside the budget then get no decision from the gate, so the host's
+    // own permission rules apply, and in auto mode its classifier decides.
+    if (state.candidate.executed > 0) return process.exit(0);
   }
+  if (askOnce) recordAsked(payload, observedOperation, verdict);
   return decide("ask", promptReason(observedOperation, verdict, state.candidate));
 }
 

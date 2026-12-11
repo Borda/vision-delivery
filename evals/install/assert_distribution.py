@@ -102,7 +102,9 @@ def validate_distribution() -> None:
     codex_marketplace = read_object(".agents/plugins/marketplace.json")
     claude_marketplace = read_object(".claude-plugin/marketplace.json")
     mcp = read_object(".mcp.json")
-    codex_hooks = read_object("hooks/hooks.json")
+    # Claude Code loads hooks/hooks.json on its own, on top of the file its manifest declares.
+    require(not (ROOT / "hooks" / "hooks.json").exists(), "hooks/hooks.json must not exist: Claude Code would load it")
+    codex_hooks = read_object("hooks/codex-hooks.json")
     claude_hooks = read_object("hooks/claude-hooks.json")
 
     for host, manifest, skills_path in (
@@ -122,7 +124,7 @@ def validate_distribution() -> None:
     )
 
     require(
-        codex.get("hooks") == "./hooks/hooks.json",
+        codex.get("hooks") == "./hooks/codex-hooks.json",
         "Codex must explicitly point to its hook manifest",
     )
     require(
@@ -228,7 +230,7 @@ def main() -> int:
     except DistributionError as exc:
         print(f"distribution assertion failed: {exc}", file=sys.stderr)
         return 1
-    print("distribution assertions passed: sentinel@sentinel, version 0.5.0, URL-only Roboflow MCP")
+    print("distribution assertions passed: sentinel@sentinel, version 0.5.1, URL-only Roboflow MCP")
     return 0
 
 

@@ -42,6 +42,7 @@ Sentinel delegates to these skills from the official `roboflow` plugin. Claude C
 - `roboflow-batch-processing`: running a Workflow over many images or videos as a batch job, monitoring jobs, and downloading results.
 - `roboflow-data-management`: uploading images or videos, labeling, creating projects, tags, splits, versions, and dataset search.
 - `roboflow-cloud-storage`: connecting S3 or GCS buckets to mirror images into a workspace.
+- `roboflow-custom-apps`: finding, creating, editing, previewing, and publishing Roboflow Custom Apps.
 - `roboflow-custom-weights-upload`: uploading locally trained model weights with the Python SDK and verifying the upload.
 - `roboflow-api-reference`: REST and Inference API URL patterns, auth, parameters, error codes, and SDK quick-start.
 - `roboflow-universe`: searching for and using public datasets and models on Roboflow Universe.

@@ -11,6 +11,21 @@
       "tool": "autolabel_preview"
     },
     {
+      "class": "budget",
+      "reason": "Billed on roboflow.com/credits (read 2026-12-11: uploads, storage), at a rate far below one credit per call. A person approves a batch of upload calls once; the brief states the cost for the whole budget. Uploads that publish a public link (media_upload, media_upload_finalize) stay at one brief per execution.",
+      "tool": "image_upload"
+    },
+    {
+      "class": "budget",
+      "reason": "Billed on roboflow.com/credits (read 2026-12-11: uploads, storage), at a rate far below one credit per call. A person approves a batch of upload calls once; the brief states the cost for the whole budget. Uploads that publish a public link (media_upload, media_upload_finalize) stay at one brief per execution.",
+      "tool": "image_upload_files"
+    },
+    {
+      "class": "budget",
+      "reason": "Billed on roboflow.com/credits (read 2026-12-11: uploads, storage), at a rate far below one credit per call. A person approves a batch of upload calls once; the brief states the cost for the whole budget. Uploads that publish a public link (media_upload, media_upload_finalize) stay at one brief per execution.",
+      "tool": "images_add_to_project"
+    },
+    {
       "class": "brief",
       "reason": "Upstream marks it read-only, but its description says each call costs workspace credits, and it accepts video as well as images. Each call needs its own brief.",
       "tool": "media_analyze"
@@ -19,6 +34,11 @@
       "class": "budget",
       "reason": "Upstream marks it read-only, but the upstream inference skill lists serverless inference as billed per-inference credit. It takes one image per call, so one brief with a stated call budget covers a measurement run.",
       "tool": "models_infer"
+    },
+    {
+      "class": "budget",
+      "reason": "Billed on roboflow.com/credits (read 2026-12-11: uploads, storage), at a rate far below one credit per call. A person approves a batch of upload calls once; the brief states the cost for the whole budget. Uploads that publish a public link (media_upload, media_upload_finalize) stay at one brief per execution.",
+      "tool": "video_upload"
     }
   ],
   "provider": "roboflow",
@@ -74,7 +94,7 @@
     },
     "annotation_batches_create": {
       "category": "annotation",
-      "class": "brief",
+      "class": "session",
       "read_only": false
     },
     "annotation_batches_delete": {
@@ -104,12 +124,12 @@
     },
     "annotation_jobs_accept_into_dataset": {
       "category": "annotation",
-      "class": "brief",
+      "class": "session",
       "read_only": false
     },
     "annotation_jobs_create": {
       "category": "annotation",
-      "class": "brief",
+      "class": "session",
       "read_only": false
     },
     "annotation_jobs_delete_annotations": {
@@ -124,7 +144,7 @@
     },
     "annotation_jobs_images_add": {
       "category": "annotation",
-      "class": "brief",
+      "class": "session",
       "read_only": false
     },
     "annotation_jobs_images_list": {
@@ -134,7 +154,7 @@
     },
     "annotation_jobs_images_reassign": {
       "category": "annotation",
-      "class": "brief",
+      "class": "session",
       "read_only": false
     },
     "annotation_jobs_list": {
@@ -144,32 +164,32 @@
     },
     "annotation_jobs_move_to_unassigned": {
       "category": "annotation",
-      "class": "brief",
+      "class": "session",
       "read_only": false
     },
     "annotation_jobs_return_for_edits": {
       "category": "annotation",
-      "class": "brief",
+      "class": "session",
       "read_only": false
     },
     "annotation_jobs_review_image": {
       "category": "annotation",
-      "class": "brief",
+      "class": "session",
       "read_only": false
     },
     "annotation_jobs_review_images": {
       "category": "annotation",
-      "class": "brief",
+      "class": "session",
       "read_only": false
     },
     "annotation_jobs_submit_for_review": {
       "category": "annotation",
-      "class": "brief",
+      "class": "session",
       "read_only": false
     },
     "annotation_jobs_update": {
       "category": "annotation",
-      "class": "brief",
+      "class": "session",
       "read_only": false
     },
     "annotations_get": {
@@ -179,7 +199,7 @@
     },
     "annotations_save": {
       "category": "annotation",
-      "class": "brief",
+      "class": "session",
       "read_only": false
     },
     "api_keys_create": {
@@ -339,7 +359,7 @@
     },
     "datasets_rebalance_splits": {
       "category": "dataset-version",
-      "class": "brief",
+      "class": "session",
       "read_only": false
     },
     "datasource_create": {
@@ -669,12 +689,12 @@
     },
     "image_upload": {
       "category": "data-movement",
-      "class": "brief",
+      "class": "budget",
       "read_only": false
     },
     "image_upload_files": {
       "category": "data-movement",
-      "class": "brief",
+      "class": "budget",
       "read_only": false
     },
     "image_upload_status": {
@@ -684,12 +704,12 @@
     },
     "images_add_to_project": {
       "category": "data-movement",
-      "class": "brief",
+      "class": "budget",
       "read_only": false
     },
     "images_batch_update_metadata": {
       "category": "other",
-      "class": "brief",
+      "class": "session",
       "read_only": false
     },
     "images_screening_status": {
@@ -704,7 +724,7 @@
     },
     "images_update_metadata": {
       "category": "other",
-      "class": "brief",
+      "class": "session",
       "read_only": false
     },
     "images_workspace_search": {
@@ -814,12 +834,12 @@
     },
     "models_star_nas": {
       "category": "other",
-      "class": "brief",
+      "class": "session",
       "read_only": false
     },
     "models_weights_download_url": {
       "category": "data-movement",
-      "class": "brief",
+      "class": "session",
       "read_only": false
     },
     "project_deployment_configure_active_learning": {
@@ -884,7 +904,7 @@
     },
     "projects_health": {
       "category": "other",
-      "class": "brief",
+      "class": "session",
       "read_only": false
     },
     "projects_list": {
@@ -939,22 +959,22 @@
     },
     "trash_restore_project": {
       "category": "other",
-      "class": "brief",
+      "class": "session",
       "read_only": false
     },
     "trash_restore_training": {
       "category": "other",
-      "class": "brief",
+      "class": "session",
       "read_only": false
     },
     "trash_restore_version": {
       "category": "other",
-      "class": "brief",
+      "class": "session",
       "read_only": false
     },
     "trash_restore_workflow": {
       "category": "other",
-      "class": "brief",
+      "class": "session",
       "read_only": false
     },
     "universe_dataset_images_search": {
@@ -974,7 +994,7 @@
     },
     "versions_export": {
       "category": "data-movement",
-      "class": "brief",
+      "class": "session",
       "read_only": false
     },
     "versions_generate": {
@@ -994,7 +1014,7 @@
     },
     "video_upload": {
       "category": "data-movement",
-      "class": "brief",
+      "class": "budget",
       "read_only": false
     },
     "video_upload_status": {
@@ -1054,17 +1074,17 @@
     },
     "vision_events_use_case_create": {
       "category": "other",
-      "class": "brief",
+      "class": "session",
       "read_only": false
     },
     "vision_events_use_case_rename": {
       "category": "other",
-      "class": "brief",
+      "class": "session",
       "read_only": false
     },
     "vision_events_use_case_unarchive": {
       "category": "other",
-      "class": "brief",
+      "class": "session",
       "read_only": false
     },
     "vision_events_use_cases_list": {
@@ -1194,7 +1214,7 @@
     },
     "workflow_evals_cases_create": {
       "category": "evaluation",
-      "class": "brief",
+      "class": "session",
       "read_only": false
     },
     "workflow_evals_cases_delete": {
@@ -1224,7 +1244,7 @@
     },
     "workflow_evals_create": {
       "category": "evaluation",
-      "class": "brief",
+      "class": "session",
       "read_only": false
     },
     "workflow_evals_datasets_compatible_specs": {
@@ -1234,7 +1254,7 @@
     },
     "workflow_evals_datasets_create": {
       "category": "evaluation",
-      "class": "brief",
+      "class": "session",
       "read_only": false
     },
     "workflow_evals_datasets_get": {
@@ -1254,12 +1274,12 @@
     },
     "workflow_evals_datasets_update": {
       "category": "evaluation",
-      "class": "brief",
+      "class": "session",
       "read_only": false
     },
     "workflow_evals_datasets_update_contract": {
       "category": "evaluation",
-      "class": "brief",
+      "class": "session",
       "read_only": false
     },
     "workflow_evals_delete": {
@@ -1269,7 +1289,7 @@
     },
     "workflow_evals_embeddings_cancel": {
       "category": "evaluation",
-      "class": "brief",
+      "class": "session",
       "read_only": false
     },
     "workflow_evals_embeddings_get": {
@@ -1329,7 +1349,7 @@
     },
     "workflow_evals_exports_start": {
       "category": "data-movement",
-      "class": "brief",
+      "class": "session",
       "read_only": false
     },
     "workflow_evals_get": {
@@ -1374,7 +1394,7 @@
     },
     "workflow_evals_runs_cancel": {
       "category": "evaluation",
-      "class": "brief",
+      "class": "session",
       "read_only": false
     },
     "workflow_evals_runs_configuration": {
@@ -1429,7 +1449,7 @@
     },
     "workflow_evals_specs_create": {
       "category": "evaluation",
-      "class": "brief",
+      "class": "session",
       "read_only": false
     },
     "workflow_evals_specs_get": {
@@ -1444,7 +1464,7 @@
     },
     "workflow_evals_specs_update": {
       "category": "evaluation",
-      "class": "brief",
+      "class": "session",
       "read_only": false
     },
     "workflow_evals_specs_validate": {
@@ -1454,7 +1474,7 @@
     },
     "workflow_evals_update": {
       "category": "evaluation",
-      "class": "brief",
+      "class": "session",
       "read_only": false
     },
     "workflow_manual_approval_gate_get": {

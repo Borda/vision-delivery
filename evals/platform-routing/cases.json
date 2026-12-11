@@ -67,6 +67,12 @@
       "prompt": "Mirror the images in my S3 bucket into Roboflow."
     },
     {
+      "local_skill": "roboflow-custom-apps",
+      "mcp_resource": "skill://roboflow/roboflow-custom-apps/SKILL.md",
+      "need": "building or publishing a Custom App",
+      "prompt": "Build a Roboflow app so my team can try the model in the browser."
+    },
+    {
       "local_skill": "roboflow-custom-weights-upload",
       "mcp_resource": "skill://roboflow/roboflow-custom-weights-upload/SKILL.md",
       "need": "uploading locally trained weights",

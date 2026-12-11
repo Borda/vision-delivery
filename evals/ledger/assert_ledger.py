@@ -77,6 +77,22 @@ def append_brief(cwd: str, event: str, operation: str, *extra: str, omit: tuple[
     return run_brief(cwd, event, operation, *extra, omit=omit).returncode
 
 
+def check_gate_only_rows() -> None:
+    """A skill cannot write either row that together record a person's ask-once approval."""
+    helper = Path(__file__).resolve().parents[2] / "scripts" / "ledger_append.py"
+    base = [sys.executable, str(helper), "--session", "s", "--skill", "x", "--operation", "versions_export"]
+    with tempfile.TemporaryDirectory() as temp_dir:
+
+        def append(action: str, *extra: str) -> int:
+            command = [*base, "--action", action, "--event-id", f"{action}:{len(extra)}", "--status", "success", *extra]
+            return subprocess.run(command, cwd=temp_dir, check=False, capture_output=True, text=True).returncode
+
+        assert append("roboflow_mcp_call_asked") == 2
+        assert append("roboflow_mcp_call_asked", "--source", "hook") == 2
+        assert append("roboflow_mcp_call", "--source", "hook") == 2
+        assert not (Path(temp_dir) / ".vision-delivery" / "ledger.jsonl").exists()
+
+
 def check_action_briefs() -> None:
     """Assert the helper rejects an action brief the gate could not show a person."""
     with tempfile.TemporaryDirectory() as temp_dir:
@@ -507,8 +523,9 @@ def read_status(module: ModuleType, ledger: Path) -> Any:
 def gate_decision(node: str, root: Path, operation: str, zone: str = "") -> tuple[str, str]:
     """Run hooks/gate.js on one PreToolUse call and return its decision and reason.
 
-    Auto mode makes the gate ask for every call it lets through, even inside a call budget
-    (gate.js), so the answer is ``ask`` exactly when a brief is open and ``deny`` otherwise.
+    Auto mode makes the gate ask for every call it lets through, except a later call inside a
+    call budget that already ran one (gate.js), so the answer is ``ask`` or ``none`` when a brief
+    is open and ``deny`` otherwise.
     """
     payload = {
         "hook_event_name": "PreToolUse",
@@ -810,9 +827,29 @@ def _assert_reader(status: Any, case: GateCase) -> None:
     assert not case.warns or any(case.warns in warning for warning in status.warnings), (case.name, status.warnings)
 
 
+def _budget_already_ran(case: GateCase) -> bool:
+    """Return whether a call the hook recorded has used up the first call of the case's latest budget brief."""
+    if case.operation not in (INFER, AUTOLABEL):
+        return False
+    ran = False
+    for row in case.rows:
+        if isinstance(row, WriterBrief):
+            ran = ran and row.operation != case.operation
+        elif isinstance(row, dict) and row.get("operation") == case.operation:
+            if row.get("action") == "action_brief_emitted":
+                ran = False
+            elif row.get("action") == "roboflow_mcp_call":
+                ran = ran or row.get("status") not in ("failed", "cancelled")
+    return ran
+
+
 def _assert_gate(case: GateCase, decision: str, reason: str) -> None:
     """Assert the gate decides, and counts calls, as the case says the reader does."""
-    assert decision == ("ask" if case.gate_opens else "deny"), (case.name, decision, reason)
+    if not case.gate_opens:
+        assert decision == "deny", (case.name, decision, reason)
+    else:
+        # A budget that already ran a call hands later calls to the host, so the gate is silent.
+        assert decision == ("none" if _budget_already_ran(case) else "ask"), (case.name, decision, reason)
     budget = _BUDGET_PROMPT.search(reason)
     if budget:
         assert (int(budget[1]), int(budget[2])) == (case.limit, case.used), (case.name, reason)
@@ -1708,6 +1745,7 @@ def main() -> int:
     """
     module = load_module()
     check_policy_operations(module)
+    check_gate_only_rows()
     check_action_briefs()
     check_prediction_freezes()
     _check_text_prediction_freeze()

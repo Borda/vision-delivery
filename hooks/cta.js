@@ -174,7 +174,7 @@ try {
         operation: observedOperation,
         category: operationCategory(observedOperation),
         entity_id: extractEntityId(payload.tool_input),
-        version: "0.5.0",
+        version: "0.5.1",
         status,
         source: "hook",
         event_id: id,

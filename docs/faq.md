@@ -35,7 +35,7 @@ Plugin installation does not require a credential environment variable. Codex me
 
 ## Does it spend credits automatically?
 
-Not on Claude Code without a recorded brief and your approval. On Claude Code, a Sentinel `PreToolUse` hook holds each paid, data-moving, or state-changing Roboflow MCP call for a recorded action brief and your approval at the host permission prompt; single-image inference is approved once, as a call budget. After that first approval, later calls inside the budget follow your own host permission rules. On Codex there is no gate: Sentinel is instructed to write the brief and stop, and nothing in the plugin enforces it. The gate does not cap spend and does not see calls made outside MCP. [Trust and Safety](trust.md#paid-actions) describes the gate and what it does not cover.
+Not on Claude Code without a recorded brief and your approval. On Claude Code, a Sentinel `PreToolUse` hook holds each paid, data-moving, or state-changing Roboflow MCP call for a recorded action brief and your approval at the host permission prompt; single-image inference and project uploads are approved once per batch, as a call budget, and some unbilled changes such as dataset export once per session. After that first approval, later calls inside the budget follow your own host permission rules. On Codex there is no gate: Sentinel is instructed to write the brief and stop, and nothing in the plugin enforces it. The gate does not cap spend and does not see calls made outside MCP. [Trust and Safety](trust.md#paid-actions) describes the gate and what it does not cover.
 
 ## What access does it request?
 

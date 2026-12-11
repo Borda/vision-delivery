@@ -52,8 +52,23 @@
   "overrides": [
     {
       "class": "budget",
-      "reason": "Upstream marks it read-only, but the upstream inference skill lists serverless inference as billed per-inference credit. It takes one image per call, so one brief with a stated call budget covers a measurement run.",
-      "tool": "models_infer"
+      "reason": "Single-image preview. Upstream says it spends no credits but is rate limited per workspace; one brief with a call budget keeps the preview loop usable.",
+      "tool": "autolabel_preview"
+    },
+    {
+      "class": "budget",
+      "reason": "Billed on roboflow.com/credits (read 2026-12-11: uploads, storage), at a rate far below one credit per call. A person approves a batch of upload calls once; the brief states the cost for the whole budget. Uploads that publish a public link (media_upload, media_upload_finalize) stay at one brief per execution.",
+      "tool": "image_upload"
+    },
+    {
+      "class": "budget",
+      "reason": "Billed on roboflow.com/credits (read 2026-12-11: uploads, storage), at a rate far below one credit per call. A person approves a batch of upload calls once; the brief states the cost for the whole budget. Uploads that publish a public link (media_upload, media_upload_finalize) stay at one brief per execution.",
+      "tool": "image_upload_files"
+    },
+    {
+      "class": "budget",
+      "reason": "Billed on roboflow.com/credits (read 2026-12-11: uploads, storage), at a rate far below one credit per call. A person approves a batch of upload calls once; the brief states the cost for the whole budget. Uploads that publish a public link (media_upload, media_upload_finalize) stay at one brief per execution.",
+      "tool": "images_add_to_project"
     },
     {
       "class": "brief",
@@ -62,10 +77,57 @@
     },
     {
       "class": "budget",
-      "reason": "Single-image preview. Upstream says it spends no credits but is rate limited per workspace; one brief with a call budget keeps the preview loop usable.",
-      "tool": "autolabel_preview"
+      "reason": "Upstream marks it read-only, but the upstream inference skill lists serverless inference as billed per-inference credit. It takes one image per call, so one brief with a stated call budget covers a measurement run.",
+      "tool": "models_infer"
+    },
+    {
+      "class": "budget",
+      "reason": "Billed on roboflow.com/credits (read 2026-12-11: uploads, storage), at a rate far below one credit per call. A person approves a batch of upload calls once; the brief states the cost for the whole budget. Uploads that publish a public link (media_upload, media_upload_finalize) stay at one brief per execution.",
+      "tool": "video_upload"
     }
   ],
   "provider": "roboflow",
-  "schema_version": 1
+  "schema_version": 1,
+  "session_operations": {
+    "reason": "Approved once per session: no credit rate found on roboflow.com/credits (read 2026-12-11), and the catalog description shows no delete, credential, device, public link, or sharing change. Several can overwrite existing work, such as annotations_save with overwrite=true. Billed operations, uploads, version generation, project and workflow creation or update, and anything not reviewed stay at one brief per execution.",
+    "tools": [
+      "annotation_batches_create",
+      "annotation_jobs_accept_into_dataset",
+      "annotation_jobs_create",
+      "annotation_jobs_images_add",
+      "annotation_jobs_images_reassign",
+      "annotation_jobs_move_to_unassigned",
+      "annotation_jobs_return_for_edits",
+      "annotation_jobs_review_image",
+      "annotation_jobs_review_images",
+      "annotation_jobs_submit_for_review",
+      "annotation_jobs_update",
+      "annotations_save",
+      "datasets_rebalance_splits",
+      "images_batch_update_metadata",
+      "images_update_metadata",
+      "models_star_nas",
+      "models_weights_download_url",
+      "projects_health",
+      "trash_restore_project",
+      "trash_restore_training",
+      "trash_restore_version",
+      "trash_restore_workflow",
+      "versions_export",
+      "vision_events_use_case_create",
+      "vision_events_use_case_rename",
+      "vision_events_use_case_unarchive",
+      "workflow_evals_cases_create",
+      "workflow_evals_create",
+      "workflow_evals_datasets_create",
+      "workflow_evals_datasets_update",
+      "workflow_evals_datasets_update_contract",
+      "workflow_evals_embeddings_cancel",
+      "workflow_evals_exports_start",
+      "workflow_evals_runs_cancel",
+      "workflow_evals_specs_create",
+      "workflow_evals_specs_update",
+      "workflow_evals_update"
+    ]
+  }
 }

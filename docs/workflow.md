@@ -54,7 +54,7 @@ The default improvement order is:
 4. fine-tuning,
 5. labeling or larger data work.
 
-Any step that spends credits, moves data, or changes provider state needs a written action brief first. On Claude Code a Sentinel hook holds the call for that brief and your approval at the host permission prompt, with single-image inference approved once as a call budget; on Codex Sentinel writes the brief and stops. [Trust and Safety](trust.md#paid-actions) describes the gate and what it does not cover.
+Any step that spends credits, moves data, or changes provider state needs a written action brief first. On Claude Code a Sentinel hook holds the call for that brief and your approval at the host permission prompt, with single-image inference and project uploads approved once per batch as a call budget and some unbilled changes once per session; on Codex Sentinel writes the brief and stops. [Trust and Safety](trust.md#paid-actions) describes the gate and what it does not cover.
 
 ## 6. Write Proof Artifacts
 

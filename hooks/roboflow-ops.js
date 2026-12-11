@@ -16,7 +16,8 @@ const LOCK_RETRY_MILLISECONDS = 10;
 const POLICY_FILE = path.join(__dirname, "gate-policy.json");
 // open: no brief needed. brief: one action brief per execution.
 // budget: one action brief with a stated call budget covers that many calls.
-const OPERATION_CLASSES = new Set(["open", "brief", "budget"]);
+// session: one brief and one approval cover that operation for the rest of the session.
+const OPERATION_CLASSES = new Set(["open", "brief", "budget", "session"]);
 const UNLISTED_CLASS = "brief";
 
 let cachedPolicy = null;

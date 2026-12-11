@@ -25,6 +25,8 @@ ROOT = Path(__file__).parents[2]
 GENERATOR = ROOT / "scripts" / "build_gate_policy.py"
 POLICY = ROOT / "hooks" / "gate-policy.json"
 RULES = ROOT / "scripts" / "gate_policy_rules.json"
+#: Project uploads: billed at a small rate, so one brief with a call budget covers a batch.
+UPLOAD_TOOLS = ("image_upload", "image_upload_files", "images_add_to_project", "video_upload")
 CATALOG_VARIABLE = "SENTINEL_TOOL_CATALOG"
 
 
@@ -94,7 +96,7 @@ def check_committed_policy(generator: ModuleType) -> None:
     # Paid, data-moving, destructive, or state-changing tools: one brief per execution.
     for name in (
         "trainings_create",
-        "image_upload",
+        "media_upload_finalize",
         "projects_delete",
         "versions_generate",
         "project_deployment_launch",
@@ -106,7 +108,21 @@ def check_committed_policy(generator: ModuleType) -> None:
     assert policy["tools"]["models_infer"] == {"category": "inference", "class": "budget", "read_only": True}
     assert policy["tools"]["media_analyze"] == {"category": "inference", "class": "brief", "read_only": True}
     budgeted = sorted(name for name, entry in policy["tools"].items() if entry["class"] == "budget")
-    assert budgeted == ["autolabel_preview", "models_infer"], budgeted
+    assert budgeted == sorted(["autolabel_preview", "models_infer", *UPLOAD_TOOLS]), budgeted
+    # Ask-once is an exact reviewed list; nothing billed, destructive, or about keys or devices.
+    once = {name for name, entry in policy["tools"].items() if entry["class"] == "session"}
+    assert once == set(json.loads(RULES.read_text(encoding="utf-8"))["session_operations"]["tools"]), once
+    assert policy["tools"]["versions_export"] == {"category": "data-movement", "class": "session", "read_only": False}
+    for name in (
+        "media_upload_finalize",
+        "versions_generate",
+        "projects_create",
+        "projects_fork",
+        "agent_workflow_publish",
+        "media_trim",
+        "vision_events_saved_filter_create",
+    ):
+        assert name not in once, name
     assert policy["tools"]["project_deployment_launch"]["category"] == "deployment"
     assert policy["tools"]["trainings_create"]["category"] == "training"
     assert policy["deployment_operations"] == ["project_deployment_launch", "workflow_version_deploy"]
@@ -128,6 +144,8 @@ def check_generator(generator: ModuleType) -> None:
                 tool("media_analyze", True),
                 tool("project_deployment_run", False),
                 tool("autolabel_preview", False),
+                *(tool(name, False) for name in rules["session_operations"]["tools"]),
+                *(tool(name, False) for name in UPLOAD_TOOLS),
                 tool("project_deployment_launch", False),
                 tool("workflow_version_deploy", False),
                 tool("projects_list", True),
@@ -148,7 +166,7 @@ def check_generator(generator: ModuleType) -> None:
             "flags_sha256": generator.flags_digest(fixture_flags),
             "release": "fixture-1",
             "sha256": digest,
-            "tool_count": 9,
+            "tool_count": 9 + len(rules["session_operations"]["tools"]) + len(UPLOAD_TOOLS),
         }
         assert policy["tools"]["projects_list"] == {"category": "other", "class": "open", "read_only": True}
         assert policy["tools"]["projects_delete"] == {"category": "destructive", "class": "brief", "read_only": False}

@@ -2,14 +2,18 @@
 
 All notable changes to Sentinel are recorded here. This project uses semantic versioning; see the [release policy](docs/release-policy.md).
 
-## 0.5.0 (unreleased)
+## 0.5.1 (unreleased)
 
-The repository manifests, package metadata, citation metadata, runtime ledger records, and documentation examples target version `0.5.0`. This entry does not assert that a remote tag, marketplace release, or GitHub release has been published.
+The repository manifests, package metadata, citation metadata, runtime ledger records, and documentation examples target version `0.5.1`. This entry does not assert that a remote tag, marketplace release, or GitHub release has been published.
 
 ### Added
 
 - Claude Code `PreToolUse` gate (`hooks/gate.js`): every Roboflow MCP call is classified from `hooks/gate-policy.json`, a policy generated from Roboflow's published tool catalog by `scripts/build_gate_policy.py`. Tools the catalog marks read-only pass, except two billed ones (`models_infer`, `media_analyze`). Every other tool, and any tool the policy does not list, is denied without a structured `action_brief_emitted` ledger row and otherwise routed to the host permission prompt, which shows the brief's scope, cost, data movement, and rollback. `bypassPermissions` and `dontAsk` modes are denied; `auto` mode gets `ask`. Codex remains brief-only.
-- Call budgets: two single-image tools (`models_infer`, `autolabel_preview`) run under one brief that states a call budget, so a rung 1 measurement does not prompt for every image. The gate reserves one unit in the ledger (`roboflow_mcp_call_reserved`) for every attempt, under the ledger lock, so parallel calls and calls with no recorded outcome count. In `auto` mode every call inside a budget is still asked.
+- Ask once per session: a reviewed list of unbilled changes (dataset export, weight download, annotation and metadata edits, and others in `session_operations`) is asked by the gate once per tool per session. After that the gate gives no decision, so your host rules apply; in `auto` mode the host classifier decides. Billed calls, deletes, API keys, device commands, and publishing are still asked every time. Uploads and single-image inference are approved once per batch under a call budget, in `auto` mode too.
+- Call budgets: two single-image tools (`models_infer`, `autolabel_preview`) and the project upload tools run under one brief that states a call budget, so a rung 1 measurement does not prompt for every image. The gate reserves one unit in the ledger (`roboflow_mcp_call_reserved`) for every attempt, under the ledger lock, so parallel calls and calls with no recorded outcome count. In `auto` mode every call inside a budget is still asked.
+- The approval prompt shows one fact per line, with the cost and its price source first.
+- Upstream skill roster refreshed to `roboflow/computer-vision-skills` plugin 1.0.20 (commit `7caf14a`), adding `roboflow-custom-apps`. The published tool catalog is unchanged (`cowork-catalog-2c8dbbd`). Tools the live server has added since are not in it, so the gate treats them as gated.
+- The Codex hook file is `hooks/codex-hooks.json`. Claude Code loads a plugin's `hooks/hooks.json` on its own, so under that name it also ran the Codex hook, which failed with `Cannot find module '/hooks/cta.js'`.
 - The hooks match any MCP server whose name contains `roboflow` in any letter case (a plugin-provided server or a connector included), not only the server named exactly `roboflow`.
 - `make eval-upstream`: a release check that fails unless a current upstream tool catalog and skills directory are supplied and still match the committed policy and roster.
 - `ledger_append.py --operation` plus `--scope`, `--cost-amount`, `--cost-unit`, `--cost-source`, `--cost-as-of`, `--data-movement`, `--rollback`, and `--call-budget`; a successful `action_brief_emitted` row requires the structured fields, a price date no more than 90 days old, and a readable gate policy, and is rejected for a read-only operation.
@@ -66,7 +70,7 @@ The repository manifests, package metadata, citation metadata, runtime ledger re
 
 ## 0.4.0
 
-Never tagged or published. Its changes ship as part of 0.5.0.
+Never tagged or published. Its changes ship as part of 0.5.1.
 
 ### Changed
 

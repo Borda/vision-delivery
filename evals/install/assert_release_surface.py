@@ -219,11 +219,11 @@ def assert_release_surface(root: Path) -> None:
         require(asset.is_file(), f"missing {field} asset: {relative}")
         require(asset.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"), f"{field} is not PNG")
 
-    require(manifest.get("version") == "0.5.0", "Codex manifest is not v0.5.0")
+    require(manifest.get("version") == "0.5.1", "Codex manifest is not v0.5.1")
     changelog = read_text(root, "CHANGELOG.md")
     require(
-        "## 0.5.0 (unreleased)" in changelog,
-        "changelog lacks the unreleased v0.5.0 section",
+        "## 0.5.1 (unreleased)" in changelog,
+        "changelog lacks the unreleased v0.5.1 section",
     )
     require(
         "### Breaking changes and migration" in changelog,

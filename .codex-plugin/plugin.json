@@ -5,7 +5,7 @@
   },
   "description": "Get a measured first answer to a computer-vision question with no Roboflow account, then keep an independent acceptance check and, on Claude Code, a spend gate beside the official Roboflow plugin.",
   "homepage": "https://borda.github.io/vision-delivery/",
-  "hooks": "./hooks/hooks.json",
+  "hooks": "./hooks/codex-hooks.json",
   "interface": {
     "brandColor": "#0F766E",
     "capabilities": [
@@ -45,5 +45,5 @@
   "name": "sentinel",
   "repository": "https://github.com/Borda/vision-delivery",
   "skills": "./codex-skills/",
-  "version": "0.5.0"
+  "version": "0.5.1"
 }

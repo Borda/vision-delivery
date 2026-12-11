@@ -4,7 +4,7 @@
   "mcp_server_url": "https://mcp.roboflow.com/mcp",
   "not_mapped": {},
   "plugin": "roboflow",
-  "plugin_version": "1.0.12",
+  "plugin_version": "1.0.20",
   "quoted_phrases": [
     {
       "file": "skills/workflow-from-eval/ground-truth.md",
@@ -16,6 +16,7 @@
     "roboflow-api-reference",
     "roboflow-batch-processing",
     "roboflow-cloud-storage",
+    "roboflow-custom-apps",
     "roboflow-custom-weights-upload",
     "roboflow-data-management",
     "roboflow-inference",
@@ -26,7 +27,7 @@
     "roboflow-universe",
     "workflow-from-eval"
   ],
-  "source_commit": "c4263a7e5a5d79d7e2473b22e802f94de6c0bd4c",
-  "source_commit_date": "2026-11-10",
+  "source_commit": "7caf14a4772f3e9696dc17975a33d3fccc432497",
+  "source_commit_date": "2026-12-10",
   "source_repo": "roboflow/computer-vision-skills"
 }

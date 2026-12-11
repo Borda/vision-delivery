@@ -309,6 +309,7 @@ class OperationClass(str, Enum):
     OPEN = "open"
     BRIEF = "brief"
     BUDGET = "budget"
+    SESSION = "session"
 
 
 class BriefState(str, Enum):
@@ -972,7 +973,9 @@ def _operation_briefs(
                 found[candidate_index] = _brief_status(candidate.record, op_class, BriefState.REPLACED, candidate)
             limit = _call_budget(record["brief"].get("call_budget")) if op_class == OperationClass.BUDGET else 1
             candidate, candidate_index = _Candidate(record, limit or 1), index
-        elif candidate is not None and action in (CALL_ACTION, RESERVE_ACTION):
+        elif candidate is not None and (
+            action == RESERVE_ACTION or (action == CALL_ACTION and record.get("source") == "hook")
+        ):
             candidate.count(record)
             if candidate.used >= candidate.limit:
                 found[candidate_index] = _brief_status(candidate.record, op_class, BriefState.USED, candidate)

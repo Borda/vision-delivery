@@ -64,7 +64,7 @@ make docs-build
 3. Run `make eval-parity`. It fails when the two trees have drifted.
 4. Run `make eval`.
 
-The hooks differ by host and are not generated. Claude Code loads `hooks/claude-hooks.json`, which registers the spend gate and the ledger hook. Codex loads `hooks/hooks.json`, which registers the ledger hook only, because Codex has no pre-action hook. That is why the spend gate exists on Claude Code only.
+The hooks differ by host and are not generated. Claude Code loads `hooks/claude-hooks.json`, which registers the spend gate and the ledger hook. Codex loads `hooks/codex-hooks.json`, which registers the ledger hook only, because Codex has no pre-action hook. Do not name either file `hooks/hooks.json`: Claude Code loads that name on its own, on top of the file its manifest declares. That is why the spend gate exists on Claude Code only.
 
 ## Common changes
 

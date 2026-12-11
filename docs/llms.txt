@@ -36,7 +36,7 @@ No credential environment variable is required for plugin installation. The v0.5
 - B1: 11 private test images; no controlled plain comparator, no public independent reproduction, post-train count MAE absent, conveyor proxy equivalence unverified.
 - B2-B5: specifications only; live results pending.
 - Generated scripts, IDs, eval files, and ledger rows require inspection and execution.
-- On Claude Code, a Sentinel PreToolUse hook denies paid or state-changing Roboflow MCP calls without a recorded action brief and routes the rest to the host permission prompt; single-image inference is approved once as a call budget, and later calls inside it follow host permission rules. On Codex there is no gate: Sentinel returns the brief and stops. Ledger coverage is best-effort and not independent proof.
+- On Claude Code, a Sentinel PreToolUse hook denies paid or state-changing Roboflow MCP calls without a recorded action brief and routes the rest to the host permission prompt; some unbilled changes such as dataset export are approved once per session, single-image inference and project uploads are approved once per batch as a call budget, and later calls inside it follow host permission rules. On Codex there is no gate: Sentinel returns the brief and stops. Ledger coverage is best-effort and not independent proof.
 
 ## Primary docs
 

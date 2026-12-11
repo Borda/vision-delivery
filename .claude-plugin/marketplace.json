@@ -9,7 +9,7 @@
       "description": "Get a measured first answer to a computer-vision question with no Roboflow account, then keep an independent acceptance check and, on Claude Code, a spend gate beside the official Roboflow plugin.",
       "name": "sentinel",
       "source": "./",
-      "version": "0.5.0"
+      "version": "0.5.1"
     }
   ]
 }

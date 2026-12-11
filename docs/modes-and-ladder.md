@@ -70,6 +70,6 @@ Two commands answer the two questions that come after a deliver-mode handoff.
 
 ## Where the spend gate fits
 
-Rungs 1 to 3 can call Roboflow. On Claude Code, a Sentinel `PreToolUse` hook holds each paid, data-moving, or state-changing Roboflow MCP call for a recorded action brief and your approval at the host permission prompt; single-image inference is approved once, as a call budget. On Codex there is no such gate: Sentinel writes the brief and stops. [Trust and Safety](trust.md#paid-actions) describes the gate and its limits.
+Rungs 1 to 3 can call Roboflow. On Claude Code, a Sentinel `PreToolUse` hook holds each paid, data-moving, or state-changing Roboflow MCP call for a recorded action brief and your approval at the host permission prompt; single-image inference and project uploads are approved once per batch, as a call budget, and some unbilled changes such as dataset export once per session. On Codex there is no such gate: Sentinel writes the brief and stops. [Trust and Safety](trust.md#paid-actions) describes the gate and its limits.
 
 The agent-facing rules behind this page live in the repository, in `resources/delivery-modes.md` and `resources/baseline-ladder.md`.

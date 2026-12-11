@@ -15,11 +15,12 @@ The policy file format is provider-neutral. `schema_version` identifies the form
 
 `hooks/roboflow-ops.js` looks up the exact operation name. An unknown tool name or unknown class is treated as `brief`. An `open` entry also needs `read_only: true`; changing the class alone does not open a write tool. Explicit overrides cover read-only tools that bill. The generator refuses an override that opens a tool without the provider's read-only flag.
 
-| Class    | Gate behavior                                                                                                  |
-| -------- | -------------------------------------------------------------------------------------------------------------- |
-| `open`   | No brief required; the gate emits no permission decision.                                                      |
-| `brief`  | One recorded brief per execution; a valid brief leads to `ask`.                                                |
-| `budget` | A recorded brief includes a call budget; the first call is asked, with later calls handled as described below. |
+| Class     | Gate behavior                                                                                                  |
+| --------- | -------------------------------------------------------------------------------------------------------------- |
+| `open`    | No brief required; the gate emits no permission decision.                                                      |
+| `brief`   | One recorded brief per execution; a valid brief leads to `ask`.                                                |
+| `budget`  | A recorded brief includes a call budget; the first call is asked, with later calls handled as described below. |
+| `session` | The first call needs a brief and is asked; once it has run, later calls of that tool in the session pass.      |
 
 ## Briefs and ledger
 
@@ -29,17 +30,20 @@ The policy file format is provider-neutral. `schema_version` identifies the form
 
 The project ledger is `.vision-delivery/ledger.jsonl`. It holds briefs, selected host-reported call outcomes, and budget reservations. `scripts/ledger_report.py` reads it to report metrics and brief states; its status view is read-only. As `docs/trust.md` explains, coverage is best-effort: missing host events can leave an incomplete history. A row is neither an authorization receipt nor proof that an action succeeded.
 
-For budget operations, every attempt reaching the budget reservation step takes a unit, including attempts with no recorded outcome. After one call has run, later calls inside the budget receive no gate decision and follow normal host permission rules. In `auto` mode every gated call is asked. In `bypassPermissions` and `dontAsk`, gated calls are denied. The gate never returns `allow`: its explicit decisions are only `ask` or `deny`, and some paths emit no decision. A call budget counts calls, not credits, and does not cap spend.
+For budget operations, every attempt reaching the budget reservation step takes a unit, including attempts with no recorded outcome. After one call has run, later calls inside the budget receive no gate decision and follow normal host permission rules; in `auto` mode the host classifier decides. In `bypassPermissions` and `dontAsk`, gated calls are denied. The gate never returns `allow`: its explicit decisions are only `ask` or `deny`, and some paths emit no decision. A call budget counts calls, not credits, and does not cap spend.
+
+A `session` approval is proven by two ledger rows with the same tool use id and session id: `roboflow_mcp_call_asked`, written by the gate when it asks, and the `roboflow_mcp_call` outcome row, unless that outcome is failed or cancelled. It lasts 24 hours. `ledger_append.py` refuses to write the first row. Which tools qualify is the exact list in `session_operations`; the builder refuses a listed tool in the credentials, deployment, destructive, device, inference, or training category.
 
 ## Roboflow-specific choices
 
 `hooks/roboflow-ops.js` and the matcher in `hooks/claude-hooks.json` recognize MCP server names containing `roboflow`, case-insensitively. The prefixes documented in `docs/roboflow-skills.md` are `mcp__roboflow__`, `mcp__plugin_sentinel_roboflow__`, `mcp__plugin_roboflow_roboflow__`, and connector names such as `mcp__claude_ai_Roboflow__`. The operation after the prefix keys the brief across these names. A server registered under a name without `roboflow` is outside the gate.
 
-The three overrides in `hooks/gate-policy.json` are provider-specific judgments:
+The overrides in `hooks/gate-policy.json` are provider-specific judgments:
 
 - `media_analyze` is read-only upstream but its description says calls cost workspace credits, and it accepts video as well as images. It needs one brief per execution.
 - `models_infer` is read-only upstream but the upstream inference skill lists serverless inference as billed per inference. Its single-image calls use a brief with a stated call budget.
 - `autolabel_preview` is a single-image preview that upstream describes as spending no credits but being rate-limited per workspace. A call-budget brief keeps the preview loop usable.
+- `image_upload`, `image_upload_files`, `images_add_to_project`, and `video_upload` are billed on the credits page at a small rate per image or video. A person approves a batch of them once under a call budget. `media_upload` and `media_upload_finalize` publish a public link, so they keep one brief per execution.
 
 These are the policy's recorded reasons, not a fresh pricing verification. Video analysis, batch jobs, Workflow runs, and endpoint runs do not use the budget exception.
 

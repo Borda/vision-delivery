@@ -7,7 +7,7 @@ title: Roadmap
 
 This page lists direction, not dates. It separates three things that are easy to confuse: code that exists and is tested offline, claims that need a live run to prove, and work that is not started. [Support & Evidence](support-and-scope.md) states what the current evidence shows.
 
-## Built and tested offline (0.5.0, unreleased)
+## Built and tested offline (0.5.1, unreleased)
 
 - A spend gate on Claude Code that classifies each Roboflow MCP call from a policy generated from Roboflow's tool catalog, and holds paid or state-changing calls for a written brief and your approval.
 - A rung 0 baseline with no Roboflow account, and a scorer that prints a 95% interval and refuses to call a result it cannot support.

@@ -12,7 +12,7 @@ let failures = 0;
 
 function assertHookConfiguration() {
   for (const [filename, scripts, rootVariable] of [
-    ["hooks.json", { PostToolUse: "cta.js" }, "PLUGIN_ROOT"],
+    ["codex-hooks.json", { PostToolUse: "cta.js" }, "PLUGIN_ROOT"],
     ["claude-hooks.json", { PostToolUse: "cta.js", PostToolUseFailure: "cta.js", PreToolUse: "gate.js" }, "CLAUDE_PLUGIN_ROOT"],
   ]) {
     try {

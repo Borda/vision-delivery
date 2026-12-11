@@ -25,7 +25,7 @@ REQUIRED_PATHS = (
     "hooks/cta.js",
     "hooks/gate.js",
     "hooks/gate-policy.json",
-    "hooks/hooks.json",
+    "hooks/codex-hooks.json",
     "hooks/roboflow-ops.js",
     "assets/icon.png",
     "assets/logo.png",

@@ -13,7 +13,7 @@ Every JSON Lines record contains:
   "skill": "detect-and-analyze",
   "action": "baseline_measured",
   "entity_id": "workspace/project/version",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "event_id": "manual:factory-counter:baseline_measured:1",
   "status": "success",
   "source": "skill",
@@ -56,6 +56,7 @@ Unknown is never success. `attempted` and `unknown` prove only that work was req
 - A successful `action_brief_emitted` row must name the exact provider operation in `operation` and carry a `brief` object with `scope`, `cost_amount`, `cost_unit`, `cost_source`, `cost_as_of`, `data_movement`, and `rollback`, plus `call_budget` for an operation the gate policy runs under a call budget. `ledger_append.py` rejects an incomplete brief, and the Claude Code gate ignores one. Never write a brief with a guessed cost: if no current sourced estimate exists, do not record the brief.
 - Write `ts` in UTC as `YYYY-MM-DDTHH:MM:SSZ`. The Claude Code gate ignores a row whose time Node's `Date.parse` cannot read and reads a time without an offset as the machine's local time; `ledger_report.py --status` reads `ts` the same way.
 - For an operation that runs under a call budget, the Claude Code gate appends `action: roboflow_mcp_call_reserved` (status `attempted`) before the call goes ahead. The row holds one unit of the brief's budget and names the brief in `brief_event_id`. It is not evidence that the call ran; only the `roboflow_mcp_call` row is. Skills never write or remove reservation rows.
+- For an operation approved once per session, the Claude Code gate appends `action: roboflow_mcp_call_asked` (status `attempted`) when it asks. Together with the outcome row of the same tool use it records the approval. `ledger_append.py` refuses this action.
 - Skills must not manually append hook-covered MCP actions. They may record a distinct completed local artifact or measurement produced after interpreting a call, but must not duplicate the raw upstream operation.
 - Skills own local actions that have no matching MCP call: `eval_definition`, `feasibility_checked`, `labels_recorded`, `predictions_frozen`, `baseline_measured`, `recheck_measured`, `upstream_search_started` (the router hands the candidate search to an upstream search skill; written only after the target is on file and rung 0 is recorded), `artifact_verified`, `delivery_handoff_emitted`, `crossover_delivered`, and `decision_report_emitted`.
 - If hooks are untrusted or unavailable, do not fabricate a successful MCP event. State that MCP provenance is incomplete, direct the user to the host's hook trust/diagnostic flow, and retain tool-result evidence in the session output.

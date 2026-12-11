@@ -86,7 +86,7 @@ def _project_root() -> Path:
 
 
 LEDGER = _project_root() / ".vision-delivery" / "ledger.jsonl"
-VERSION = "0.5.0"
+VERSION = "0.5.1"
 LOCK_TIMEOUT_SECONDS = 5.0
 LOCK_RETRY_SECONDS = 0.01
 PROOF_ACTIONS = {
@@ -100,6 +100,9 @@ PROOF_ACTIONS = {
 ARTIFACT_ACTIONS = {"artifact_verified", "delivery_handoff_emitted"}
 REPORT_ACTION = "decision_report_emitted"
 BRIEF_ACTION = "action_brief_emitted"
+#: Only the PreToolUse gate writes this row; a skill-written one would pose as an approval.
+GATE_ONLY_ACTION = "roboflow_mcp_call_asked"
+CALL_ACTION = "roboflow_mcp_call"
 GATE_POLICY = Path(__file__).resolve().parents[1] / "hooks" / "gate-policy.json"
 MAX_CALL_BUDGET = 1000
 #: A cost estimate dated further back than this is not a current price; the gate applies the same limit.
@@ -180,7 +183,7 @@ def _operation_class(operation: str) -> str:
     operation_class = str(entry.get("class", "brief"))
     if operation_class == "open" and entry.get("read_only") is not True:
         return "brief"
-    return operation_class if operation_class in ("open", "brief", "budget") else "brief"
+    return operation_class if operation_class in ("open", "brief", "budget", "session") else "brief"
 
 
 def _brief_cost(args: argparse.Namespace) -> tuple[float, str]:
@@ -216,6 +219,8 @@ def _brief_call_budget(operation: str, call_budget: int | None) -> int | None:
         raise ValueError(f"{operation} runs under a call budget: pass --call-budget with the number of calls")
     if operation_class == "brief" and call_budget is not None:
         raise ValueError(f"{operation} needs one brief per execution; --call-budget does not apply")
+    if operation_class == "session" and call_budget is not None:
+        raise ValueError(f"{operation} is approved once per session; --call-budget does not apply")
     return call_budget
 
 
@@ -769,6 +774,10 @@ def _build_parser() -> argparse.ArgumentParser:
 
 def _action_brief_fields(args: argparse.Namespace, p: argparse.ArgumentParser) -> dict[str, Any]:
     """Validate a successful action brief before preparing any proof bindings."""
+    if args.action == GATE_ONLY_ACTION:
+        p.error(f"{GATE_ONLY_ACTION} is written by the gate hook only; it records that a person was asked")
+    if args.action == CALL_ACTION and args.source == "hook":
+        p.error(f"--source hook is reserved for the ledger hook on {CALL_ACTION}; it records that a call ran")
     if args.status != "success" or args.action != BRIEF_ACTION:
         return {}
     if not args.operation.strip():

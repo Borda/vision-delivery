@@ -34,7 +34,15 @@ With a complete brief the gate returns `ask` with this text as its reason, and t
 <!-- sample: gate-prompt -->
 
 ```text
-ask: Sentinel action brief "manual:demo:brief:1" for trainings_create (training). Scope: "train a detection model on project pallets, version 3". Cost: up to 10 "credits" (source: "Roboflow plans-and-pricing skill, training table", as of 2026-11-10). Data movement: "none; the dataset is already in the workspace". Rollback: "cancel the training job; spent credits are not refunded".
+ask: Sentinel: approve trainings_create (training)?
+
+Cost: up to 10 "credits".
+Price source: "Roboflow plans-and-pricing skill, training table", as of 2026-11-10.
+Scope: "train a detection model on project pallets, version 3".
+Data movement: "none; the dataset is already in the workspace".
+Rollback: "cancel the training job; spent credits are not refunded".
+
+Brief: "manual:demo:brief:1".
 ```
 
 In a permission mode that never shows a prompt, the same call is denied even with a brief:
@@ -50,7 +58,16 @@ Single-image inference runs under one brief with a call budget, so scoring 40 im
 <!-- sample: gate-budget-prompt -->
 
 ```text
-ask: Sentinel action brief "manual:demo:brief:2" for models_infer (inference). Scope: "score the candidate model on the 40 gold images, one image per call". Cost: up to 40 "credits" (source: "Roboflow plans-and-pricing skill, hosted inference table", as of 2026-11-10). Data movement: "40 gold images are sent to hosted inference". Rollback: "nothing to undo; inference changes no provider state". Call budget: 40 calls under this brief, 0 used so far (every attempt that reaches this gate uses one). After one call has run, later calls within the budget follow your normal permission rules; in auto mode each one is asked.
+ask: Sentinel: approve models_infer (inference)?
+
+Cost: up to 40 "credits".
+Price source: "Roboflow plans-and-pricing skill, hosted inference table", as of 2026-11-10.
+Scope: "score the candidate model on the 40 gold images, one image per call".
+Data movement: "40 gold images are sent to hosted inference".
+Rollback: "nothing to undo; inference changes no provider state".
+Call budget: 40 calls under this brief, 0 used so far (every attempt that reaches this gate uses one). After one call has run, later calls within the budget follow your normal permission rules.
+
+Brief: "manual:demo:brief:2".
 ```
 
 The agent that wants the call writes the brief. The gate checks that every field is present and well formed, not that the estimate is right. [Trust and Safety](trust.md#paid-actions) lists what the gate does not cover.

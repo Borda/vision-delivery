@@ -11,6 +11,8 @@ annotations plus the reviewed rules in ``scripts/gate_policy_rules.json``:
 - an override with a written reason may gate a read-only tool (``brief``), or move a tool
   to ``budget`` (one brief with a stated call budget); no override can open a tool the
   provider does not mark read-only;
+- a tool named in ``session_operations`` is ``session`` (approved once per session); it must
+  not be read-only, overridden, or in a category that always asks;
 - a tool that is not in the policy at all is treated as ``brief`` by the gate.
 
 The file format is provider-neutral: nothing in it is specific to one MCP server.
@@ -42,7 +44,9 @@ ROOT = Path(__file__).resolve().parents[1]
 POLICY_PATH = ROOT / "hooks" / "gate-policy.json"
 RULES_PATH = ROOT / "scripts" / "gate_policy_rules.json"
 SCHEMA_VERSION = 1
-CLASSES = ("open", "brief", "budget")
+CLASSES = ("open", "brief", "budget", "session")
+#: Reporting categories that may never be approved once for a whole session.
+ALWAYS_ASK_CATEGORIES = ("credentials", "deployment", "destructive", "device", "inference", "training")
 DEFAULT_CLASS = "brief"
 DEFAULT_CATEGORY = "other"
 TOOL_NAME = re.compile(r"^[A-Za-z0-9_-]{1,200}$")
@@ -160,6 +164,25 @@ def _overrides(rules: dict[str, Any], flags: dict[str, bool]) -> dict[str, dict[
     return overrides
 
 
+def _session_operations(
+    rules: dict[str, Any], flags: dict[str, bool], overrides: dict[str, dict[str, str]]
+) -> set[str]:
+    """Validate the tools a person approves once per session: reviewed by exact name, with a reason."""
+    section = rules.get("session_operations")
+    if section is None:
+        return set()
+    reason = section.get("reason") if isinstance(section, dict) else None
+    names = section.get("tools") if isinstance(section, dict) else None
+    if not isinstance(reason, str) or len(reason.strip()) < 20 or not isinstance(names, list):
+        raise PolicyError("session_operations needs a written reason and a tools list")
+    for name in names:
+        if name not in flags or flags[name] or name in overrides:
+            raise PolicyError(
+                f"session operation {name!r} must be a catalog tool that is not read-only and has no override"
+            )
+    return set(names)
+
+
 def build_policy(flags: dict[str, bool], rules: dict[str, Any], source: dict[str, Any]) -> dict[str, Any]:
     """Apply the rules to the provider's read-only flags and return the policy document.
 
@@ -188,12 +211,18 @@ def build_policy(flags: dict[str, bool], rules: dict[str, Any], source: dict[str
     for name in deployment_operations:
         if name not in flags or flags[name]:
             raise PolicyError(f"deployment operation {name!r} must be a catalog tool that is not read-only")
+    session_operations = _session_operations(rules, flags, overrides)
     tools: dict[str, dict[str, Any]] = {}
     for name in sorted(flags):
+        category = _category(name, category_rules)
         operation_class = "open" if flags[name] else DEFAULT_CLASS
         if name in overrides:
             operation_class = overrides[name]["class"]
-        tools[name] = {"category": _category(name, category_rules), "class": operation_class, "read_only": flags[name]}
+        if name in session_operations:
+            if category in ALWAYS_ASK_CATEGORIES:
+                raise PolicyError(f"session operation {name!r} is in the {category} category, which always asks")
+            operation_class = "session"
+        tools[name] = {"category": category, "class": operation_class, "read_only": flags[name]}
     return {
         "default_class": DEFAULT_CLASS,
         "deployment_operations": sorted(deployment_operations),
@@ -232,6 +261,8 @@ def policy_violations(policy: dict[str, Any]) -> list[str]:
             violations.append(f"{name} is read-only but gated without a documented override")
         elif read_only is not True and operation_class == "open":
             violations.append(f"{name} is not read-only but is open")
+        elif operation_class == "session" and entry.get("category") in ALWAYS_ASK_CATEGORIES:
+            violations.append(f"{name} is approved once per session but its category always asks")
     tools = policy.get("tools", {})
     source = policy.get("source")
     recorded = source.get("flags_sha256") if isinstance(source, dict) else None
