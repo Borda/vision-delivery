@@ -1,73 +1,92 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 506" width="900" height="506" role="img" aria-labelledby="t d" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 506" width="900" height="506" role="img" aria-labelledby="t d" font-family="'Geist Mono',ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="13">
 <title id="t">The delivery loop</title><desc id="d">Scope the outcome, data authority and success gate; prove with a cheapest baseline; if the gate fails investigate misses and get host approval before improving and re-measuring; if it passes, produce inspectable proof, then economics and a human decision.</desc>
 <style>
-.g{fill:none;stroke:#7C8798;stroke-width:1.5;stroke-dasharray:4 4}
-.gt{fill:#7C8798;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-.e{fill:none;stroke:#7C8798;stroke-width:2;stroke-linejoin:round}
-.f{fill:none;stroke:#7C3AED;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:3 15;animation:flow 1.1s linear infinite}
-.elb{fill:#F1F5F9;stroke:#94A3B8;stroke-width:1}
-.el{fill:#334155;font-size:12px;font-weight:700}
-.ar{fill:#7C8798}
-.n{stroke-width:2;animation:pulse var(--T) ease-in-out infinite;animation-delay:var(--d)}
-.nt{font-weight:600}
-@keyframes flow{to{stroke-dashoffset:-18}}
-@keyframes pulse{0%,12%,100%{stroke-width:2}4%,8%{stroke-width:4.5}}
-@media (prefers-reduced-motion:reduce){.f,.n{animation:none}.f{display:none}}
+.group{fill:none;stroke:#A9A6A0;stroke-width:.85;stroke-dasharray:4 4}
+.group-title{fill:#6C6B68;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.edge{fill:none;stroke:#121110;stroke-width:1.45;stroke-linejoin:round}
+.slab{stroke:#121110;stroke-width:.85;stroke-linejoin:round}
+.face{stroke-linejoin:round}
+.label{fill:#121110;font-weight:500;text-anchor:middle}
+.tag{fill:#F4F2EC;stroke:#121110;stroke-width:.85}
+.tag-text{fill:#121110;font-size:11px;font-weight:500;text-anchor:middle}
+.trace{fill:none;stroke:#A57FD9;stroke-width:3.5;stroke-linejoin:round;stroke-dasharray:100 100;stroke-dashoffset:100;opacity:0;animation:trace 12s cubic-bezier(.22,.7,.24,1) infinite}
+.ring{fill:none;stroke:#A57FD9;stroke-width:4;stroke-linejoin:round;opacity:0;animation:ring 12s cubic-bezier(.22,.7,.24,1) infinite}
+@keyframes trace{0%{stroke-dashoffset:100;opacity:1}2.5%,3.5%{stroke-dashoffset:0;opacity:1}5%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes ring{0%{opacity:0}.8%,3%{opacity:1}5%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.trace,.ring{display:none;animation:none}}
 </style>
-<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" class="ar"/></marker></defs>
-<rect class="g" x="20" y="16" width="860" height="116" rx="12"/>
-<text class="gt" x="34" y="36">1. Scope</text>
-<rect class="g" x="20" y="176" width="400" height="130" rx="12"/>
-<text class="gt" x="34" y="196">2. Prove</text>
-<rect class="g" x="460" y="176" width="420" height="130" rx="12"/>
-<text class="gt" x="474" y="196">3. Improve if needed</text>
-<rect class="g" x="20" y="356" width="440" height="130" rx="12"/>
-<text class="gt" x="34" y="376">4. Decide</text>
-<path class="e" d="M250.0 80.0 L350.0 80.0" marker-end="url(#ah)"/>
-<path class="f" d="M250.0 80.0 L350.0 80.0"/>
-<path class="e" d="M550.0 80.0 L650.0 80.0" marker-end="url(#ah)"/>
-<path class="f" d="M550.0 80.0 L650.0 80.0"/>
-<path class="e" d="M215.0 252.0 L250.0 252.0" marker-end="url(#ah)"/>
-<path class="f" d="M215.0 252.0 L250.0 252.0"/>
-<path class="e" d="M390.0 252.0 L485.0 252.0" marker-end="url(#ah)"/>
-<path class="f" d="M390.0 252.0 L485.0 252.0"/>
-<rect class="elb" x="422.5" y="227.0" width="29.0" height="18" rx="9"/>
-<text class="el" x="437.0" y="240.0" text-anchor="middle">no</text>
-<path class="e" d="M635.0 252.0 L700.0 252.0" marker-end="url(#ah)"/>
-<path class="f" d="M635.0 252.0 L700.0 252.0"/>
-<path class="e" d="M205.0 432.0 L275.0 432.0" marker-end="url(#ah)"/>
-<path class="f" d="M205.0 432.0 L275.0 432.0"/>
-<path class="e" d="M750.0 109.0 L750.0 144.0 L120.0 144.0 L120.0 223.0" marker-end="url(#ah)"/>
-<path class="f" d="M750.0 109.0 L750.0 144.0 L120.0 144.0 L120.0 223.0"/>
-<path class="e" d="M320.0 287.0 L320.0 330.0 L125.0 330.0 L125.0 412.0" marker-end="url(#ah)"/>
-<path class="f" d="M320.0 287.0 L320.0 330.0 L125.0 330.0 L125.0 412.0"/>
-<rect class="elb" x="203.8" y="321.0" width="36.5" height="18" rx="9"/>
-<text class="el" x="222.0" y="334.0" text-anchor="middle">yes</text>
-<path class="e" d="M785.0 223.0 L785.0 164.0 L170.0 164.0 L170.0 223.0" marker-end="url(#ah)"/>
-<path class="f" d="M785.0 223.0 L785.0 164.0 L170.0 164.0 L170.0 223.0"/>
-<rect class="n" style="--T:7.0s;--d:0.00s" fill="#D1FAE5" stroke="#0F766E" x="50.0" y="60.0" width="200.0" height="40.0" rx="10"/>
-<text class="nt" x="150" y="85.0" text-anchor="middle" fill="#134E4A">Business outcome</text>
-<rect class="n" style="--T:7.0s;--d:0.55s" fill="#D1FAE5" stroke="#0F766E" x="350.0" y="51.0" width="200.0" height="58.0" rx="10"/>
-<text class="nt" x="450" y="76.0" text-anchor="middle" fill="#134E4A">Data authority</text>
-<text class="nt" x="450" y="94.0" text-anchor="middle" fill="#134E4A">and samples</text>
-<rect class="n" style="--T:7.0s;--d:1.10s" fill="#EDE9FE" stroke="#7C3AED" x="650.0" y="51.0" width="200.0" height="58.0" rx="10"/>
-<text class="nt" x="750" y="76.0" text-anchor="middle" fill="#3B0764">Task and</text>
-<text class="nt" x="750" y="94.0" text-anchor="middle" fill="#3B0764">success gate</text>
-<rect class="n" style="--T:7.0s;--d:1.65s" fill="#EDE9FE" stroke="#7C3AED" x="45.0" y="223.0" width="170.0" height="58.0" rx="10"/>
-<text class="nt" x="130" y="248.0" text-anchor="middle" fill="#3B0764">Cheapest baseline</text>
-<text class="nt" x="130" y="266.0" text-anchor="middle" fill="#3B0764">rung 0 first</text>
-<polygon class="n" style="--T:7.0s;--d:2.20s" fill="#EDE9FE" stroke="#7C3AED" points="320,217.0 390.0,252 320,287.0 250.0,252"/>
-<text class="nt" x="320" y="248.0" text-anchor="middle" fill="#3B0764">Gate</text>
-<text class="nt" x="320" y="266.0" text-anchor="middle" fill="#3B0764">passed?</text>
-<rect class="n" style="--T:7.0s;--d:2.75s" fill="#FEF3C7" stroke="#D97706" x="485.0" y="223.0" width="150.0" height="58.0" rx="10"/>
-<text class="nt" x="560" y="248.0" text-anchor="middle" fill="#78350F">Investigate</text>
-<text class="nt" x="560" y="266.0" text-anchor="middle" fill="#78350F">misses</text>
-<rect class="n" style="--T:7.0s;--d:3.30s" fill="#FEF3C7" stroke="#D97706" x="700.0" y="223.0" width="170.0" height="58.0" rx="10"/>
-<text class="nt" x="785" y="248.0" text-anchor="middle" fill="#78350F">Action brief +</text>
-<text class="nt" x="785" y="266.0" text-anchor="middle" fill="#78350F">host approval</text>
-<rect class="n" style="--T:7.0s;--d:3.85s" fill="#DBEAFE" stroke="#2563EB" x="45.0" y="412.0" width="160.0" height="40.0" rx="10"/>
-<text class="nt" x="125" y="437.0" text-anchor="middle" fill="#172554">Inspectable proof</text>
-<rect class="n" style="--T:7.0s;--d:4.40s" fill="#FFE4E6" stroke="#E11D48" x="275.0" y="403.0" width="160.0" height="58.0" rx="10"/>
-<text class="nt" x="355" y="428.0" text-anchor="middle" fill="#881337">Economics and</text>
-<text class="nt" x="355" y="446.0" text-anchor="middle" fill="#881337">human decision</text>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1L10 5L0 9z" fill="#121110"/></marker></defs>
+<rect class="group" x="20" y="16" width="860" height="116" rx="4"/>
+<rect class="group" x="20" y="176" width="400" height="130" rx="4"/>
+<rect class="group" x="460" y="176" width="420" height="130" rx="4"/>
+<rect class="group" x="20" y="356" width="440" height="130" rx="4"/>
+<text class="group-title" x="34" y="36">1. Scope</text>
+<text class="group-title" x="34" y="196">2. Prove</text>
+<text class="group-title" x="474" y="196">3. Improve if needed</text>
+<text class="group-title" x="34" y="376">4. Decide</text>
+<path class="slab" fill="#DEDBD5" d="M50 100 L250 100 L250 60 L255 65 L255 105 L55 105Z M250 100 l5 5"/>
+<path class="slab" fill="#DEDBD5" d="M350 109 L550 109 L550 51 L555 56 L555 114 L355 114Z M550 109 l5 5"/>
+<path class="slab" fill="#CBC7BF" d="M650 109 L850 109 L850 51 L855 56 L855 114 L655 114Z M850 109 l5 5"/>
+<path class="slab" fill="#CBC7BF" d="M45 281 L215 281 L215 223 L220 228 L220 286 L50 286Z M215 281 l5 5"/>
+<path class="slab" fill="#CBC7BF" d="M250 252 L320 287 L390 252 L395 257 L325 292 L255 257Z M320 287 l5 5"/>
+<path class="slab" fill="#B5B0A6" d="M485 281 L635 281 L635 223 L640 228 L640 286 L490 286Z M635 281 l5 5"/>
+<path class="slab" fill="#B5B0A6" d="M700 281 L870 281 L870 223 L875 228 L875 286 L705 286Z M870 281 l5 5"/>
+<path class="slab" fill="#A57FD9" d="M45 452 L205 452 L205 412 L210 417 L210 457 L50 457Z M205 452 l5 5"/>
+<path class="slab" fill="#97928A" d="M275 461 L435 461 L435 403 L440 408 L440 466 L280 466Z M435 461 l5 5"/>
+<path class="edge" d="M250.0 80.0 L350.0 80.0" marker-end="url(#ah)"/>
+<path class="edge" d="M550.0 80.0 L650.0 80.0" marker-end="url(#ah)"/>
+<path class="edge" d="M215.0 252.0 L250.0 252.0" marker-end="url(#ah)"/>
+<path class="edge" d="M390.0 252.0 L485.0 252.0" marker-end="url(#ah)"/>
+<path class="edge" d="M635.0 252.0 L700.0 252.0" marker-end="url(#ah)"/>
+<path class="edge" d="M205.0 432.0 L275.0 432.0" marker-end="url(#ah)"/>
+<path class="edge" d="M750.0 109.0 L750.0 144.0 L120.0 144.0 L120.0 223.0" marker-end="url(#ah)"/>
+<path class="edge" d="M320.0 287.0 L320.0 330.0 L125.0 330.0 L125.0 412.0" marker-end="url(#ah)"/>
+<path class="edge" d="M785.0 223.0 L785.0 164.0 L170.0 164.0 L170.0 223.0" marker-end="url(#ah)"/>
+<path class="trace" style="animation-delay:0.35s" pathLength="100" d="M250.0 80.0 L350.0 80.0"/>
+<path class="trace" style="animation-delay:1.00s" pathLength="100" d="M550.0 80.0 L650.0 80.0"/>
+<path class="trace" style="animation-delay:2.30s" pathLength="100" d="M215.0 252.0 L250.0 252.0"/>
+<path class="trace" style="animation-delay:2.95s" pathLength="100" d="M390.0 252.0 L485.0 252.0"/>
+<path class="trace" style="animation-delay:3.60s" pathLength="100" d="M635.0 252.0 L700.0 252.0"/>
+<path class="trace" style="animation-delay:5.55s" pathLength="100" d="M205.0 432.0 L275.0 432.0"/>
+<path class="trace" style="animation-delay:1.65s" pathLength="100" d="M750.0 109.0 L750.0 144.0 L120.0 144.0 L120.0 223.0"/>
+<path class="trace" style="animation-delay:4.90s" pathLength="100" d="M320.0 287.0 L320.0 330.0 L125.0 330.0 L125.0 412.0"/>
+<path class="trace" style="animation-delay:4.25s" pathLength="100" d="M785.0 223.0 L785.0 164.0 L170.0 164.0 L170.0 223.0"/>
+<rect class="tag" x="422.5" y="227.0" width="29.0" height="18" rx="2"/>
+<rect class="tag" x="203.8" y="321.0" width="36.5" height="18" rx="2"/>
+<text class="tag-text" x="437.0" y="240.0">no</text>
+<text class="tag-text" x="222.0" y="334.0">yes</text>
+<rect class="face" fill="#FCFBF9" stroke="#121110" stroke-width="1.45" x="50" y="60" width="200" height="40" rx="1.5"/>
+<text class="label" x="150" y="85.0">Business outcome</text>
+<rect class="face" fill="#FCFBF9" stroke="#121110" stroke-width="1.45" x="350" y="51" width="200" height="58" rx="1.5"/>
+<text class="label" x="450" y="76.0">Data authority</text>
+<text class="label" x="450" y="94.0">and samples</text>
+<rect class="face" fill="#E9E7E1" stroke="#121110" stroke-width="1.45" x="650" y="51" width="200" height="58" rx="1.5"/>
+<text class="label" x="750" y="76.0">Task and</text>
+<text class="label" x="750" y="94.0">success gate</text>
+<rect class="face" fill="#E9E7E1" stroke="#121110" stroke-width="1.45" x="45" y="223" width="170" height="58" rx="1.5"/>
+<text class="label" x="130" y="248.0">Cheapest baseline</text>
+<text class="label" x="130" y="266.0">rung 0 first</text>
+<polygon class="face" fill="#E9E7E1" stroke="#121110" stroke-width="1.45" points="320,217 390,252 320,287 250,252"/>
+<text class="label" x="320" y="248.0">Gate</text>
+<text class="label" x="320" y="266.0">passed?</text>
+<rect class="face" fill="#D6D2C9" stroke="#121110" stroke-width="1.45" x="485" y="223" width="150" height="58" rx="1.5"/>
+<text class="label" x="560" y="248.0">Investigate</text>
+<text class="label" x="560" y="266.0">misses</text>
+<rect class="face" fill="#D6D2C9" stroke="#121110" stroke-width="1.45" x="700" y="223" width="170" height="58" rx="1.5"/>
+<text class="label" x="785" y="248.0">Action brief +</text>
+<text class="label" x="785" y="266.0">host approval</text>
+<rect class="face" fill="#C29AF6" stroke="#A57FD9" stroke-width="1.8" x="45" y="412" width="160" height="40" rx="1.5"/>
+<text class="label" x="125" y="437.0">Inspectable proof</text>
+<rect class="face" fill="#B9B4AA" stroke="#121110" stroke-width="1.45" x="275" y="403" width="160" height="58" rx="1.5"/>
+<text class="label" x="355" y="428.0">Economics and</text>
+<text class="label" x="355" y="446.0">human decision</text>
+<rect class="ring" style="animation-delay:0.00s" aria-hidden="true" x="50" y="60" width="200" height="40" rx="1.5"/>
+<rect class="ring" style="animation-delay:0.65s" aria-hidden="true" x="350" y="51" width="200" height="58" rx="1.5"/>
+<rect class="ring" style="animation-delay:1.30s" aria-hidden="true" x="650" y="51" width="200" height="58" rx="1.5"/>
+<rect class="ring" style="animation-delay:1.95s" aria-hidden="true" x="45" y="223" width="170" height="58" rx="1.5"/>
+<polygon class="ring" style="animation-delay:2.60s" aria-hidden="true" points="320,217 390,252 320,287 250,252"/>
+<rect class="ring" style="animation-delay:3.25s" aria-hidden="true" x="485" y="223" width="150" height="58" rx="1.5"/>
+<rect class="ring" style="animation-delay:3.90s" aria-hidden="true" x="700" y="223" width="170" height="58" rx="1.5"/>
+<rect class="ring" style="animation-delay:5.20s" aria-hidden="true" x="45" y="412" width="160" height="40" rx="1.5"/>
+<rect class="ring" style="animation-delay:5.85s" aria-hidden="true" x="275" y="403" width="160" height="58" rx="1.5"/>
 </svg>

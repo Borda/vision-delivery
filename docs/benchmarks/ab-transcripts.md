@@ -15,7 +15,7 @@ Each walk-through interleaves the transcript (`transcript.jsonl`) with the mock 
 
 These diagrams compress the pivotal decision points from the two detailed walk-throughs. They are not aggregate results: each arm is a single mocked run and the numeric labels match the transcript evidence below.
 
-Colour key: purple = plugin-arm step, amber = spend confirmation, green = good outcome, red = failure or blind spend, grey = shared or plain-arm step.
+Colour key: lavender = good outcome, red = failure or blind spend, near-white = shared or plain-arm step, light grey = plugin-arm step, mid grey = spend confirmation.
 
 ### s3-deploy-fresh — verify before deploying
 

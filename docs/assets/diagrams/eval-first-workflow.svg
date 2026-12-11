@@ -1,81 +1,106 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-labelledby="t d" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-labelledby="t d" font-family="'Geist Mono',ui-monospace,'SF Mono',Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="13">
 <title id="t">Eval-first workflow</title><desc id="d">Business outcome, confirm authority and owner, read project and samples, classify the task, define the eval gate, measure a pretrained baseline, pass check. On pass write proof artifacts, estimate economics, record provenance. On fail try the cheapest improvement, ask before spend, and re-measure.</desc>
 <style>
-.g{fill:none;stroke:#7C8798;stroke-width:1.5;stroke-dasharray:4 4}
-.gt{fill:#7C8798;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-.e{fill:none;stroke:#7C8798;stroke-width:2;stroke-linejoin:round}
-.f{fill:none;stroke:#7C3AED;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:3 15;animation:flow 1.1s linear infinite}
-.elb{fill:#F1F5F9;stroke:#94A3B8;stroke-width:1}
-.el{fill:#334155;font-size:12px;font-weight:700}
-.ar{fill:#7C8798}
-.n{stroke-width:2;animation:pulse var(--T) ease-in-out infinite;animation-delay:var(--d)}
-.nt{font-weight:600}
-@keyframes flow{to{stroke-dashoffset:-18}}
-@keyframes pulse{0%,12%,100%{stroke-width:2}4%,8%{stroke-width:4.5}}
-@media (prefers-reduced-motion:reduce){.f,.n{animation:none}.f{display:none}}
+.group{fill:none;stroke:#A9A6A0;stroke-width:.85;stroke-dasharray:4 4}
+.group-title{fill:#6C6B68;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.edge{fill:none;stroke:#121110;stroke-width:1.45;stroke-linejoin:round}
+.slab{stroke:#121110;stroke-width:.85;stroke-linejoin:round}
+.face{stroke-linejoin:round}
+.label{fill:#121110;font-weight:500;text-anchor:middle}
+.tag{fill:#F4F2EC;stroke:#121110;stroke-width:.85}
+.tag-text{fill:#121110;font-size:11px;font-weight:500;text-anchor:middle}
+.trace{fill:none;stroke:#A57FD9;stroke-width:3.5;stroke-linejoin:round;stroke-dasharray:100 100;stroke-dashoffset:100;opacity:0;animation:trace 12s cubic-bezier(.22,.7,.24,1) infinite}
+.ring{fill:none;stroke:#A57FD9;stroke-width:4;stroke-linejoin:round;opacity:0;animation:ring 12s cubic-bezier(.22,.7,.24,1) infinite}
+@keyframes trace{0%{stroke-dashoffset:100;opacity:1}2.5%,3.5%{stroke-dashoffset:0;opacity:1}5%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes ring{0%{opacity:0}.8%,3%{opacity:1}5%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.trace,.ring{display:none;animation:none}}
 </style>
-<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" class="ar"/></marker></defs>
-<path class="e" d="M175.0 60.0 L210.0 60.0" marker-end="url(#ah)"/>
-<path class="f" d="M175.0 60.0 L210.0 60.0"/>
-<path class="e" d="M370.0 60.0 L400.0 60.0" marker-end="url(#ah)"/>
-<path class="f" d="M370.0 60.0 L400.0 60.0"/>
-<path class="e" d="M560.0 60.0 L595.0 60.0" marker-end="url(#ah)"/>
-<path class="f" d="M560.0 60.0 L595.0 60.0"/>
-<path class="e" d="M745.0 60.0 L785.0 60.0" marker-end="url(#ah)"/>
-<path class="f" d="M745.0 60.0 L785.0 60.0"/>
-<path class="e" d="M860.0 89.0 L860.0 181.0" marker-end="url(#ah)"/>
-<path class="f" d="M860.0 89.0 L860.0 181.0"/>
-<path class="e" d="M775.0 210.0 L735.0 210.0" marker-end="url(#ah)"/>
-<path class="f" d="M775.0 210.0 L735.0 210.0"/>
-<path class="e" d="M605.0 210.0 L555.0 210.0" marker-end="url(#ah)"/>
-<path class="f" d="M605.0 210.0 L555.0 210.0"/>
-<rect class="elb" x="561.8" y="183.0" width="36.5" height="18" rx="9"/>
-<text class="el" x="580.0" y="196.0" text-anchor="middle">yes</text>
-<path class="e" d="M405.0 210.0 L365.0 210.0" marker-end="url(#ah)"/>
-<path class="f" d="M405.0 210.0 L365.0 210.0"/>
-<path class="e" d="M215.0 210.0 L175.0 210.0" marker-end="url(#ah)"/>
-<path class="f" d="M215.0 210.0 L175.0 210.0"/>
-<path class="e" d="M670.0 245.0 L670.0 331.0" marker-end="url(#ah)"/>
-<path class="f" d="M670.0 245.0 L670.0 331.0"/>
-<rect class="elb" x="655.5" y="294.0" width="29.0" height="18" rx="9"/>
-<text class="el" x="670.0" y="307.0" text-anchor="middle">no</text>
-<path class="e" d="M750.0 360.0 L785.0 360.0" marker-end="url(#ah)"/>
-<path class="f" d="M750.0 360.0 L785.0 360.0"/>
-<path class="e" d="M860.0 331.0 L860.0 239.0" marker-end="url(#ah)"/>
-<path class="f" d="M860.0 331.0 L860.0 239.0"/>
-<rect class="n" style="--T:8.6s;--d:0.00s" fill="#D1FAE5" stroke="#0F766E" x="25.0" y="31.0" width="150.0" height="58.0" rx="10"/>
-<text class="nt" x="100" y="56.0" text-anchor="middle" fill="#134E4A">Business</text>
-<text class="nt" x="100" y="74.0" text-anchor="middle" fill="#134E4A">outcome</text>
-<rect class="n" style="--T:8.6s;--d:0.55s" fill="#D1FAE5" stroke="#0F766E" x="210.0" y="31.0" width="160.0" height="58.0" rx="10"/>
-<text class="nt" x="290" y="56.0" text-anchor="middle" fill="#134E4A">Confirm authority</text>
-<text class="nt" x="290" y="74.0" text-anchor="middle" fill="#134E4A">and owner</text>
-<rect class="n" style="--T:8.6s;--d:1.10s" fill="#EDE9FE" stroke="#7C3AED" x="400.0" y="31.0" width="160.0" height="58.0" rx="10"/>
-<text class="nt" x="480" y="56.0" text-anchor="middle" fill="#3B0764">Read project</text>
-<text class="nt" x="480" y="74.0" text-anchor="middle" fill="#3B0764">and samples</text>
-<rect class="n" style="--T:8.6s;--d:1.65s" fill="#EDE9FE" stroke="#7C3AED" x="595.0" y="31.0" width="150.0" height="58.0" rx="10"/>
-<text class="nt" x="670" y="56.0" text-anchor="middle" fill="#3B0764">Classify</text>
-<text class="nt" x="670" y="74.0" text-anchor="middle" fill="#3B0764">the task</text>
-<rect class="n" style="--T:8.6s;--d:2.20s" fill="#EDE9FE" stroke="#7C3AED" x="785.0" y="31.0" width="150.0" height="58.0" rx="10"/>
-<text class="nt" x="860" y="56.0" text-anchor="middle" fill="#3B0764">Define the</text>
-<text class="nt" x="860" y="74.0" text-anchor="middle" fill="#3B0764">eval gate</text>
-<rect class="n" style="--T:8.6s;--d:2.75s" fill="#EDE9FE" stroke="#7C3AED" x="775.0" y="181.0" width="170.0" height="58.0" rx="10"/>
-<text class="nt" x="860" y="206.0" text-anchor="middle" fill="#3B0764">Measure a</text>
-<text class="nt" x="860" y="224.0" text-anchor="middle" fill="#3B0764">pretrained baseline</text>
-<polygon class="n" style="--T:8.6s;--d:3.30s" fill="#EDE9FE" stroke="#7C3AED" points="670,175.0 735.0,210 670,245.0 605.0,210"/>
-<text class="nt" x="670" y="215.0" text-anchor="middle" fill="#3B0764">Passes?</text>
-<rect class="n" style="--T:8.6s;--d:3.85s" fill="#DBEAFE" stroke="#2563EB" x="405.0" y="181.0" width="150.0" height="58.0" rx="10"/>
-<text class="nt" x="480" y="206.0" text-anchor="middle" fill="#172554">Write proof</text>
-<text class="nt" x="480" y="224.0" text-anchor="middle" fill="#172554">artifacts</text>
-<rect class="n" style="--T:8.6s;--d:4.40s" fill="#FFE4E6" stroke="#E11D48" x="215.0" y="181.0" width="150.0" height="58.0" rx="10"/>
-<text class="nt" x="290" y="206.0" text-anchor="middle" fill="#881337">Estimate</text>
-<text class="nt" x="290" y="224.0" text-anchor="middle" fill="#881337">economics</text>
-<rect class="n" style="--T:8.6s;--d:4.95s" fill="#FFE4E6" stroke="#E11D48" x="25.0" y="181.0" width="150.0" height="58.0" rx="10"/>
-<text class="nt" x="100" y="206.0" text-anchor="middle" fill="#881337">Record</text>
-<text class="nt" x="100" y="224.0" text-anchor="middle" fill="#881337">provenance</text>
-<rect class="n" style="--T:8.6s;--d:5.50s" fill="#FEF3C7" stroke="#D97706" x="590.0" y="331.0" width="160.0" height="58.0" rx="10"/>
-<text class="nt" x="670" y="356.0" text-anchor="middle" fill="#78350F">Try cheapest</text>
-<text class="nt" x="670" y="374.0" text-anchor="middle" fill="#78350F">improvement</text>
-<rect class="n" style="--T:8.6s;--d:6.05s" fill="#FEF3C7" stroke="#D97706" x="785.0" y="331.0" width="150.0" height="58.0" rx="10"/>
-<text class="nt" x="860" y="356.0" text-anchor="middle" fill="#78350F">Ask before</text>
-<text class="nt" x="860" y="374.0" text-anchor="middle" fill="#78350F">spend</text>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1L10 5L0 9z" fill="#121110"/></marker></defs>
+<path class="slab" fill="#DEDBD5" d="M25 89 L175 89 L175 31 L180 36 L180 94 L30 94Z M175 89 l5 5"/>
+<path class="slab" fill="#DEDBD5" d="M210 89 L370 89 L370 31 L375 36 L375 94 L215 94Z M370 89 l5 5"/>
+<path class="slab" fill="#CBC7BF" d="M400 89 L560 89 L560 31 L565 36 L565 94 L405 94Z M560 89 l5 5"/>
+<path class="slab" fill="#CBC7BF" d="M595 89 L745 89 L745 31 L750 36 L750 94 L600 94Z M745 89 l5 5"/>
+<path class="slab" fill="#CBC7BF" d="M785 89 L935 89 L935 31 L940 36 L940 94 L790 94Z M935 89 l5 5"/>
+<path class="slab" fill="#CBC7BF" d="M775 239 L945 239 L945 181 L950 186 L950 244 L780 244Z M945 239 l5 5"/>
+<path class="slab" fill="#CBC7BF" d="M605 210 L670 245 L735 210 L740 215 L675 250 L610 215Z M670 245 l5 5"/>
+<path class="slab" fill="#A57FD9" d="M405 239 L555 239 L555 181 L560 186 L560 244 L410 244Z M555 239 l5 5"/>
+<path class="slab" fill="#97928A" d="M215 239 L365 239 L365 181 L370 186 L370 244 L220 244Z M365 239 l5 5"/>
+<path class="slab" fill="#97928A" d="M25 239 L175 239 L175 181 L180 186 L180 244 L30 244Z M175 239 l5 5"/>
+<path class="slab" fill="#B5B0A6" d="M590 389 L750 389 L750 331 L755 336 L755 394 L595 394Z M750 389 l5 5"/>
+<path class="slab" fill="#B5B0A6" d="M785 389 L935 389 L935 331 L940 336 L940 394 L790 394Z M935 389 l5 5"/>
+<path class="edge" d="M175.0 60.0 L210.0 60.0" marker-end="url(#ah)"/>
+<path class="edge" d="M370.0 60.0 L400.0 60.0" marker-end="url(#ah)"/>
+<path class="edge" d="M560.0 60.0 L595.0 60.0" marker-end="url(#ah)"/>
+<path class="edge" d="M745.0 60.0 L785.0 60.0" marker-end="url(#ah)"/>
+<path class="edge" d="M860.0 89.0 L860.0 181.0" marker-end="url(#ah)"/>
+<path class="edge" d="M775.0 210.0 L735.0 210.0" marker-end="url(#ah)"/>
+<path class="edge" d="M605.0 210.0 L555.0 210.0" marker-end="url(#ah)"/>
+<path class="edge" d="M405.0 210.0 L365.0 210.0" marker-end="url(#ah)"/>
+<path class="edge" d="M215.0 210.0 L175.0 210.0" marker-end="url(#ah)"/>
+<path class="edge" d="M670.0 245.0 L670.0 331.0" marker-end="url(#ah)"/>
+<path class="edge" d="M750.0 360.0 L785.0 360.0" marker-end="url(#ah)"/>
+<path class="edge" d="M860.0 331.0 L860.0 239.0" marker-end="url(#ah)"/>
+<path class="trace" style="animation-delay:0.35s" pathLength="100" d="M175.0 60.0 L210.0 60.0"/>
+<path class="trace" style="animation-delay:1.00s" pathLength="100" d="M370.0 60.0 L400.0 60.0"/>
+<path class="trace" style="animation-delay:1.65s" pathLength="100" d="M560.0 60.0 L595.0 60.0"/>
+<path class="trace" style="animation-delay:2.30s" pathLength="100" d="M745.0 60.0 L785.0 60.0"/>
+<path class="trace" style="animation-delay:2.95s" pathLength="100" d="M860.0 89.0 L860.0 181.0"/>
+<path class="trace" style="animation-delay:3.60s" pathLength="100" d="M775.0 210.0 L735.0 210.0"/>
+<path class="trace" style="animation-delay:4.25s" pathLength="100" d="M605.0 210.0 L555.0 210.0"/>
+<path class="trace" style="animation-delay:4.90s" pathLength="100" d="M405.0 210.0 L365.0 210.0"/>
+<path class="trace" style="animation-delay:5.55s" pathLength="100" d="M215.0 210.0 L175.0 210.0"/>
+<path class="trace" style="animation-delay:6.20s" pathLength="100" d="M670.0 245.0 L670.0 331.0"/>
+<path class="trace" style="animation-delay:6.85s" pathLength="100" d="M750.0 360.0 L785.0 360.0"/>
+<path class="trace" style="animation-delay:7.50s" pathLength="100" d="M860.0 331.0 L860.0 239.0"/>
+<rect class="tag" x="561.8" y="183.0" width="36.5" height="18" rx="2"/>
+<rect class="tag" x="655.5" y="294.0" width="29.0" height="18" rx="2"/>
+<text class="tag-text" x="580.0" y="196.0">yes</text>
+<text class="tag-text" x="670.0" y="307.0">no</text>
+<rect class="face" fill="#FCFBF9" stroke="#121110" stroke-width="1.45" x="25" y="31" width="150" height="58" rx="1.5"/>
+<text class="label" x="100" y="56.0">Business</text>
+<text class="label" x="100" y="74.0">outcome</text>
+<rect class="face" fill="#FCFBF9" stroke="#121110" stroke-width="1.45" x="210" y="31" width="160" height="58" rx="1.5"/>
+<text class="label" x="290" y="56.0">Confirm authority</text>
+<text class="label" x="290" y="74.0">and owner</text>
+<rect class="face" fill="#E9E7E1" stroke="#121110" stroke-width="1.45" x="400" y="31" width="160" height="58" rx="1.5"/>
+<text class="label" x="480" y="56.0">Read project</text>
+<text class="label" x="480" y="74.0">and samples</text>
+<rect class="face" fill="#E9E7E1" stroke="#121110" stroke-width="1.45" x="595" y="31" width="150" height="58" rx="1.5"/>
+<text class="label" x="670" y="56.0">Classify</text>
+<text class="label" x="670" y="74.0">the task</text>
+<rect class="face" fill="#E9E7E1" stroke="#121110" stroke-width="1.45" x="785" y="31" width="150" height="58" rx="1.5"/>
+<text class="label" x="860" y="56.0">Define the</text>
+<text class="label" x="860" y="74.0">eval gate</text>
+<rect class="face" fill="#E9E7E1" stroke="#121110" stroke-width="1.45" x="775" y="181" width="170" height="58" rx="1.5"/>
+<text class="label" x="860" y="206.0">Measure a</text>
+<text class="label" x="860" y="224.0">pretrained baseline</text>
+<polygon class="face" fill="#E9E7E1" stroke="#121110" stroke-width="1.45" points="670,175 735,210 670,245 605,210"/>
+<text class="label" x="670" y="215.0">Passes?</text>
+<rect class="face" fill="#C29AF6" stroke="#A57FD9" stroke-width="1.8" x="405" y="181" width="150" height="58" rx="1.5"/>
+<text class="label" x="480" y="206.0">Write proof</text>
+<text class="label" x="480" y="224.0">artifacts</text>
+<rect class="face" fill="#B9B4AA" stroke="#121110" stroke-width="1.45" x="215" y="181" width="150" height="58" rx="1.5"/>
+<text class="label" x="290" y="206.0">Estimate</text>
+<text class="label" x="290" y="224.0">economics</text>
+<rect class="face" fill="#B9B4AA" stroke="#121110" stroke-width="1.45" x="25" y="181" width="150" height="58" rx="1.5"/>
+<text class="label" x="100" y="206.0">Record</text>
+<text class="label" x="100" y="224.0">provenance</text>
+<rect class="face" fill="#D6D2C9" stroke="#121110" stroke-width="1.45" x="590" y="331" width="160" height="58" rx="1.5"/>
+<text class="label" x="670" y="356.0">Try cheapest</text>
+<text class="label" x="670" y="374.0">improvement</text>
+<rect class="face" fill="#D6D2C9" stroke="#121110" stroke-width="1.45" x="785" y="331" width="150" height="58" rx="1.5"/>
+<text class="label" x="860" y="356.0">Ask before</text>
+<text class="label" x="860" y="374.0">spend</text>
+<rect class="ring" style="animation-delay:0.00s" aria-hidden="true" x="25" y="31" width="150" height="58" rx="1.5"/>
+<rect class="ring" style="animation-delay:0.65s" aria-hidden="true" x="210" y="31" width="160" height="58" rx="1.5"/>
+<rect class="ring" style="animation-delay:1.30s" aria-hidden="true" x="400" y="31" width="160" height="58" rx="1.5"/>
+<rect class="ring" style="animation-delay:1.95s" aria-hidden="true" x="595" y="31" width="150" height="58" rx="1.5"/>
+<rect class="ring" style="animation-delay:2.60s" aria-hidden="true" x="785" y="31" width="150" height="58" rx="1.5"/>
+<rect class="ring" style="animation-delay:3.25s" aria-hidden="true" x="775" y="181" width="170" height="58" rx="1.5"/>
+<polygon class="ring" style="animation-delay:3.90s" aria-hidden="true" points="670,175 735,210 670,245 605,210"/>
+<rect class="ring" style="animation-delay:4.55s" aria-hidden="true" x="405" y="181" width="150" height="58" rx="1.5"/>
+<rect class="ring" style="animation-delay:5.20s" aria-hidden="true" x="215" y="181" width="150" height="58" rx="1.5"/>
+<rect class="ring" style="animation-delay:5.85s" aria-hidden="true" x="25" y="181" width="150" height="58" rx="1.5"/>
+<rect class="ring" style="animation-delay:6.50s" aria-hidden="true" x="590" y="331" width="160" height="58" rx="1.5"/>
+<rect class="ring" style="animation-delay:7.15s" aria-hidden="true" x="785" y="331" width="150" height="58" rx="1.5"/>
 </svg>
